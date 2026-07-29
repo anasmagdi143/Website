@@ -1,0 +1,459 @@
+/* ═══════════════════════════════════════════════════
+   INDEX PAGE STYLES — only used by index.html
+   ═══════════════════════════════════════════════════ */
+
+/* Override section padding with fluid values */
+section {
+    padding: clamp(72px, 10vw, 100px) clamp(20px, 5vw, 48px);
+}
+
+/* Override nav padding with fluid values */
+nav {
+    padding: clamp(16px, 2.5vw, 32px) clamp(24px, 5.5vw, 80px);
+}
+
+.nav-logo {
+    height: clamp(40px, 4vw, 56px);
+}
+
+.nav-links {
+    font-size: clamp(16px, 1.8vw, 24px);
+}
+
+/* ═══ HERO (index overrides) ═══ */
+#hero {
+    /* svh = stable height on mobile browsers (no address-bar jump) */
+    min-height: 100svh;
+}
+
+.hero-inner {
+    /* nudged down from 33% — sat too high on 16:10 laptops (e.g. Zephyrus G14) */
+    top: 39%;
+    padding: 0 40px 0 clamp(48px, 5.5vw, 80px);
+}
+
+.hero-subtitle {
+    font-size: clamp(22px, 2.4vw, 32px);
+}
+
+.hero-title {
+    font-size: clamp(32px, 6.8vw, 86px);
+    /* letter-spacing scales with viewport so the nowrap line never overflows */
+    letter-spacing: clamp(0.12em, 0.02em + 0.45vw, 0.38em);
+}
+
+/* Wide letter-spacing on the DEVELOPER span */
+.hero-title-wide {
+    letter-spacing: 0.6em;
+}
+
+.hero-location {
+    font-size: clamp(16px, 1.5vw, 20px);
+}
+
+.hero-character-wrap {
+    width: clamp(320px, 44vw, 630px);
+    /* never taller than the space under the hero text */
+    max-height: 62vh;
+}
+
+.hero-character {
+    max-height: 62vh;
+    object-fit: contain;
+    object-position: bottom;
+}
+
+/* ═══ ABOUT (index overrides) ═══ */
+#about {
+    gap: clamp(48px, 7vw, 80px);
+}
+
+.about-body {
+    font-size: clamp(16px, 1.4vw, 18px);
+}
+
+.skills-heading {
+    font-family: var(--font-vt);
+    font-size: clamp(30px, 3vw, 38px);
+    color: var(--cyan);
+    letter-spacing: 4px;
+    margin-top: 32px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    font-size: clamp(13px, 1.2vw, 16px);
+}
+
+.skills-link {
+    display: inline-block;
+    margin-top: 24px;
+    font-family: var(--font-silk);
+    font-size: clamp(15px, 1.4vw, 18px);
+    color: var(--copper);
+    border-bottom: 2px dashed var(--copper);
+    padding-bottom: 4px;
+    transition: color 0.15s, border-bottom-color 0.15s, transform 0.15s;
+}
+
+.skills-link:hover {
+    color: var(--cyan);
+    border-bottom-color: var(--cyan);
+    transform: translateX(4px);
+}
+
+.about-image-box {
+    /* fluid offset: 90px on wide desktops, shrinks away on smaller screens
+       so it never pushes the image outside the grid */
+    left: clamp(0px, 8vw - 60px, 90px);
+}
+
+.cv-btn {
+    font-size: clamp(18px, 1.8vw, 24px);
+}
+
+.cv-hint-text {
+    font-size: clamp(20px, 2vw, 26px);
+}
+
+/* ═══ WORKS (index overrides) ═══ */
+.section-sub {
+    font-size: clamp(22px, 2.6vw, 32px);
+    margin-bottom: clamp(32px, 5vw, 60px);
+}
+
+.works-categories {
+    /* fluid gap: 400px only on very wide screens, shrinks smoothly on
+       laptops/tablets so the buttons never wrap awkwardly */
+    gap: clamp(40px, 22vw - 160px, 400px);
+    margin-top: clamp(40px, 6vw, 80px);
+    margin-bottom: clamp(40px, 7vw, 100px);
+}
+
+.category-btn {
+    font-size: clamp(24px, 3vw, 40px);
+    padding: clamp(16px, 1.8vw, 20px) clamp(32px, 5.5vw, 72px);
+    min-width: clamp(240px, 26vw, 340px);
+    letter-spacing: clamp(4px, 0.6vw, 8px);
+}
+
+/* ═══ CONTACT (index overrides) ═══ */
+.contact-email {
+    /* fluid at every width — no more overflow on tablets */
+    font-size: clamp(24px, 5vw, 64px);
+    letter-spacing: clamp(1px, 0.35vw, 4px);
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+.social-links {
+    gap: clamp(16px, 2.5vw, 32px);
+}
+
+.social-btn {
+    font-size: clamp(16px, 1.7vw, 22px);
+    padding: clamp(16px, 2vw, 26px) clamp(32px, 4.5vw, 56px);
+}
+
+/* ═══ FOOTER (index override) ═══ */
+footer {
+    padding: 32px 20px;
+}
+
+/* ═══ BIG SCREEN OPTIMIZATION (2000px+) ═══ */
+/* Only kicks in on 2K / 4K external monitors.
+   FHD laptops (1920px wide) and mobile keep their original look untouched. */
+@media (min-width: 2000px) {
+    .hero-inner {
+        padding: 0 80px 0 120px;
+    }
+
+    .hero-subtitle {
+        font-size: 44px;
+        top: -110px;
+        letter-spacing: 4px;
+    }
+
+    .hero-title {
+        font-size: clamp(86px, 6.5vw, 128px);
+        letter-spacing: 0.38em;
+    }
+
+    .hero-location {
+        font-size: 28px;
+        padding-right: 60px;
+        letter-spacing: 4px;
+    }
+
+    .hero-character-wrap {
+        width: clamp(630px, 48vw, 900px);
+    }
+}
+
+/* Extra bump for 4K / ultrawide (2560px+) */
+@media (min-width: 2560px) {
+    .hero-inner {
+        padding: 0 120px 0 180px;
+    }
+
+    .hero-subtitle {
+        font-size: 54px;
+        top: -130px;
+    }
+
+    .hero-title {
+        font-size: clamp(128px, 6.5vw, 156px);
+    }
+
+    .hero-location {
+        font-size: 34px;
+    }
+
+    .hero-character-wrap {
+        width: clamp(900px, 48vw, 1080px);
+    }
+}
+
+/* ═══ LAPTOP / 14-INCH (≤1280px) ═══ */
+@media (max-width: 1280px) {
+    .hero-inner {
+        padding: 0 40px 0 48px;
+    }
+
+    .hero-title {
+        font-size: clamp(32px, 5.5vw, 68px);
+    }
+
+    /* the inline 0.6em span spacing overflows below ~1300px */
+    .hero-title span {
+        letter-spacing: 0.4em !important;
+    }
+
+    .hero-character-wrap {
+        width: clamp(340px, 42vw, 560px);
+    }
+}
+
+/* ═══ TABLET (≤1024px) — new breakpoint ═══ */
+@media (max-width: 1024px) {
+    .nav-links {
+        letter-spacing: 2px;
+    }
+
+    .hero-subtitle {
+        padding-left: 20%;
+        top: -64px;
+    }
+
+    .hero-inner {
+        top: 36%;
+    }
+
+    .hero-title {
+        font-size: clamp(30px, 5vw, 56px);
+    }
+
+    .hero-title span {
+        letter-spacing: 0.25em !important;
+    }
+
+    .hero-character-wrap {
+        left: 38%;
+        width: clamp(320px, 46vw, 480px);
+    }
+
+    /* about goes single-column earlier so the text never gets cramped */
+    #about {
+        grid-template-columns: 1fr;
+        gap: 56px;
+    }
+
+    .about-image-box {
+        left: 0;
+        max-width: 420px;
+        margin: 0 auto;
+        width: 100%;
+    }
+}
+
+/* ═══ PORTRAIT TABLETS (iPads held upright, 769–1200px) ═══ */
+/* Portrait iPads are very tall — the bottom-anchored character was
+   sized for landscape and left a huge empty gap. Scale it up and
+   center it so the hero composition fills the screen. */
+@media (min-width: 769px) and (max-width: 1200px) and (orientation: portrait) {
+    .hero-inner {
+        top: 24%;
+    }
+
+    /* centered subtitle: the typewriter animation reveals from the left
+       edge, so we swap to the centered fadeUp that phones use */
+    .hero-subtitle {
+        padding-left: 0;
+        width: 100%;
+        text-align: center;
+        overflow: visible;
+        animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .hero-character-wrap {
+        /* offset pair shifts the centered image right */
+        left: 48px;
+        right: -48px;
+        margin-inline: auto;
+        transform: none;
+        width: clamp(620px, 88vw, 900px);
+        max-height: 68vh;
+    }
+
+    .hero-character {
+        max-height: 68vh;
+    }
+}
+
+/* ═══ SHORT / LANDSCAPE VIEWPORTS ═══ */
+/* Phones held sideways or very short laptop windows: keep the
+   hero text and character from colliding */
+@media (max-height: 620px) and (min-width: 640px) {
+    .hero-inner {
+        top: 26%;
+    }
+
+    .hero-subtitle {
+        top: -52px;
+        font-size: 20px;
+    }
+
+    .hero-character-wrap {
+        width: clamp(220px, 30vw, 360px);
+        max-height: 48vh;
+    }
+
+    .hero-character {
+        max-height: 48vh;
+    }
+}
+
+/* ═══ MOBILE (≤768px) ═══ */
+@media (max-width: 768px) {
+    .hero-character-wrap {
+        left: 32px;
+        right: -32px;
+        margin-inline: auto;
+        transform: none;
+        width: clamp(300px, 86vw, 480px);
+        max-height: 54vh;
+    }
+
+    .hero-character {
+        max-height: 54vh;
+    }
+
+    .hero-title {
+        white-space: normal;
+        line-height: 1.4;
+    }
+
+    .hero-title span {
+        letter-spacing: 0.1em !important;
+    }
+
+    .skill-tags {
+        justify-content: center;
+    }
+
+    .skills-link {
+        font-size: 16px;
+        margin-top: 20px;
+    }
+
+    #about {
+        text-align: center;
+    }
+
+    .works-categories {
+        flex-direction: column;
+    }
+
+    .category-btn {
+        min-width: min(260px, 100%);
+    }
+
+    .contact-email {
+        word-break: break-all;
+    }
+
+    .social-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .social-btn {
+        width: 100%;
+        max-width: 260px;
+    }
+}
+
+/* ═══ SMALL PHONES (≤400px) ═══ */
+@media (max-width: 400px) {
+    .nav-links {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .hero-title {
+        font-size: clamp(18px, 6vw, 24px);
+    }
+
+    .hero-character-wrap {
+        width: 90vw;
+        left: 32px;
+        right: -32px;
+        margin-inline: auto;
+    }
+
+    section {
+        padding: 64px 16px;
+    }
+
+    .tag {
+        padding: 8px 16px;
+    }
+
+    .category-btn {
+        min-width: 100%;
+        letter-spacing: 4px;
+    }
+}
+
+/* ═══ REDUCED MOTION ═══ */
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    /* elements that animate in from opacity:0 must still be visible */
+    .hero-title,
+    .hero-subtitle,
+    .hero-location,
+    .hero-character-wrap {
+        opacity: 1 !important;
+    }
+
+    .hero-subtitle {
+        width: 100%;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

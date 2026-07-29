@@ -1,0 +1,195 @@
+/* ═══════════════════════════════════════════════════
+   GALLERY & PROJECT-DETAIL STYLES
+   Used by: games.html, xrWorks.html, astra.html,
+            faceless.html, tides.html, ballLauncher.html
+   ═══════════════════════════════════════════════════ */
+
+/* ═══ WORKS GALLERY ═══ */
+#gallery {
+    padding-top: 150px;
+    min-height: calc(100vh - 100px);
+    text-align: center;
+    padding-bottom: 100px;
+}
+
+.gallery-heading {
+    font-family: var(--font-pixel);
+    font-size: clamp(24px, 4vw, 42px);
+    color: var(--copper);
+    margin-bottom: 16px;
+    line-height: 1.7;
+}
+
+.gallery-sub {
+    font-family: var(--font-vt);
+    font-size: 32px;
+    color: var(--cyan);
+    opacity: 0.6;
+    margin-bottom: 80px;
+    letter-spacing: 2px;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.work-card {
+    background: rgba(13, 13, 13, 0.8);
+    border: 2px solid var(--dim);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    position: relative;
+    text-decoration: none;
+}
+
+.work-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--cyan);
+    box-shadow: 0 8px 0 0 rgba(0, 229, 200, 0.2);
+}
+
+.work-card-img {
+    width: 100%;
+    height: 200px;
+    background: var(--dim);
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-vt);
+    color: var(--white);
+    opacity: 0.5;
+    font-size: 24px;
+    border: 1px dashed var(--white);
+}
+
+/* Work card image container with a real image (no placeholder background) */
+.work-card-img--filled {
+    background: none;
+    border: none;
+    opacity: 1;
+}
+
+/* Image inside a filled work card */
+.work-card-img--filled img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.work-card-title {
+    font-family: var(--font-silk);
+    font-size: 24px;
+    color: var(--copper);
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* Card description text (replaces inline styles on <p> elements) */
+.work-card-desc {
+    color: var(--white);
+    opacity: 0.8;
+    font-family: var(--font-body);
+    text-align: center;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+/* "Coming soon" placeholder card */
+.work-card--placeholder {
+    cursor: default;
+}
+
+/* "UNDER DEVELOPMENT / COMING SOON" label */
+.placeholder-label {
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    color: var(--cyan);
+    letter-spacing: 2px;
+    line-height: 2.2;
+    text-align: center;
+    opacity: 0.85;
+}
+
+.placeholder-label-accent {
+    color: var(--copper);
+    font-size: 12px;
+}
+
+/* ═══ PROJECT DETAIL PAGES ═══ */
+#project-details {
+    padding-top: 150px;
+    padding-bottom: 100px;
+    min-height: calc(100vh - 100px);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Project title — large left-aligned heading */
+.project-title {
+    text-align: left;
+    font-size: clamp(32px, 5vw, 56px);
+}
+
+/* Project body text */
+.project-body {
+    margin-bottom: 60px;
+    font-size: 20px;
+}
+
+/* Sub-headings like "Tools Used", "Trailer" */
+.project-subheading {
+    text-align: left;
+    font-size: 24px;
+    color: var(--cyan);
+    margin-bottom: 24px;
+}
+
+/* Skill tags in project details (left-aligned) */
+.project-tags {
+    margin-bottom: 80px;
+    justify-content: flex-start;
+}
+
+/* Video container for YouTube embeds */
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    margin-bottom: 40px;
+}
+
+/* iframe inside the video container */
+.video-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--dim);
+}
+
+/* ═══ GALLERY RESPONSIVE (≤1280px) ═══ */
+@media (max-width: 1280px) {
+    #project-details {
+        padding-top: 120px !important;
+        padding-bottom: 60px !important;
+    }
+
+    #gallery {
+        padding-top: 120px;
+    }
+
+    .gallery-sub {
+        margin-bottom: 48px;
+    }
+}
