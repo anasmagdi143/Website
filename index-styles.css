@@ -29,7 +29,7 @@ nav {
 .hero-inner {
     /* nudged down from 33% — sat too high on 16:10 laptops (e.g. Zephyrus G14) */
     top: 39%;
-    padding: 0 40px 0 clamp(48px, 5.5vw, 80px);
+    padding: 0 40px 0 clamp(36px, 4.5vw, 72px);
 }
 
 .hero-subtitle {
@@ -42,13 +42,16 @@ nav {
     letter-spacing: clamp(0.12em, 0.02em + 0.45vw, 0.38em);
 }
 
-/* Wide letter-spacing on the DEVELOPER span */
+/* Wide letter-spacing on the DEVELOPER span — fluid so it shrinks on laptops */
 .hero-title-wide {
-    letter-spacing: 0.6em;
+    letter-spacing: clamp(0.3em, 0.1em + 0.5vw, 0.6em);
 }
 
 .hero-location {
-    font-size: clamp(16px, 1.5vw, 20px);
+    font-size: clamp(18px, 2vw, 26px);
+    margin-top: -18px;
+    text-align: right;
+    padding-right: clamp(40px, 8vw, 150px);
 }
 
 .hero-character-wrap {
@@ -339,6 +342,13 @@ footer {
     /* ── ADDED FIX: Centering padding for mobile text ── */
     .hero-inner {
         padding: 0 20px;
+    }
+
+    .hero-subtitle {
+        padding-left: 0;
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .hero-character-wrap {

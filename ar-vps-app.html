@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="logo.png" />
+    <title>AR VPS App — ANAS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Silkscreen:wght@400;700&family=Courier+Prime:wght@400;700&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="gallery-styles.css" />
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html"><img class="nav-logo" src="logo.PNG" alt="ANAS Logo" /></a>
+
+        <ul class="nav-links">
+            <li><a href="index.html#about">ABOUT</a></li>
+            <li><a href="skills.html">SKILLS</a></li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-btn">WORKS <span class="dropdown-arrow">▼</span></a>
+                <ul class="dropdown-content">
+                    <li><a href="games.html">GAMES</a></li>
+                    <li><a href="xrWorks.html">XR</a></li>
+                </ul>
+            </li>
+            <li><a href="index.html#contact">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <section id="project-details">
+
+        <h2 class="gallery-heading project-title reveal">Augmented Reality VPS App</h2>
+        <p class="about-body project-body reveal">
+            An indoor spatial-computing prototype built on MultiSet AI's Visual Positioning System (VPS). The app scans
+            and localises a phone against a pre-mapped physical space, then places 3D content at fixed map coordinates
+            so it stays anchored to the same real-world spot across sessions. Includes a full state machine
+            with automatic re-localisation after tracking
+            loss, plus diagnostic logging and externalised configuration so credentials and map IDs live outside the
+            codebase.
+        </p>
+
+        <h3 class="gallery-heading project-subheading reveal">Tools Used</h3>
+        <div class="skill-tags project-tags reveal">
+            <span class="tag">UNITY</span>
+            <span class="tag">AR FOUNDATION</span>
+            <span class="tag">MULTISET</span>
+        </div>
+
+        <h3 class="gallery-heading project-subheading reveal">Trailer</h3>
+        <div class="video-container reveal" style="display: flex; justify-content: center; align-items: center; min-height: 200px; border: 1px dashed var(--dim); border-radius: 8px;">
+            <p class="about-body" style="text-align: center; margin: 0; font-family: var(--font-vt); font-size: 24px; color: var(--cyan); letter-spacing: 2px;">COMING SOON...</p>
+        </div>
+
+    </section>
+
+    <footer>
+        &copy; 2026 Anas Ibrahim all the rights reserved<br />
+        Website coded with assistance from Claude. revised &amp; assembled by me
+    </footer>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        const COLORS = ['#00E5C8', '#A259FF', '#C8A97A', '#00E5C8', '#00E5C8'];
+        const PARTICLE_COUNT = 80;
+        let particles = [];
+
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function randomBetween(a, b) { return a + Math.random() * (b - a); }
+
+        function createParticle() {
+            return {
+                x: randomBetween(0, canvas.width),
+                y: randomBetween(0, canvas.height),
+                size: Math.random() < 0.5 ? 1 : 2,
+                color: COLORS[Math.floor(Math.random() * COLORS.length)],
+                vx: randomBetween(-0.25, 0.25),
+                vy: randomBetween(-0.4, -0.1),
+                alpha: randomBetween(0.1, 0.7),
+                alphaDir: Math.random() < 0.5 ? 0.004 : -0.004,
+                alphaMin: 0.05,
+                alphaMax: randomBetween(0.4, 0.8),
+            };
+        }
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(createParticle());
+
+        function tick() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, i) => {
+                p.x += p.vx; p.y += p.vy; p.alpha += p.alphaDir;
+                if (p.alpha >= p.alphaMax) p.alphaDir = -Math.abs(p.alphaDir);
+                if (p.alpha <= p.alphaMin) p.alphaDir = Math.abs(p.alphaDir);
+                if (p.y < -4 || p.x < -4 || p.x > canvas.width + 4) {
+                    particles[i] = createParticle(); particles[i].y = canvas.height + 4;
+                }
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+            });
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(tick);
+        }
+        tick();
+    </script>
+
+    <script>
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((e, i) => {
+                    if (e.isIntersecting) {
+                        setTimeout(() => e.target.classList.add('visible'), i * 80);
+                        observer.unobserve(e.target);
+                    }
+                });
+            },
+            { threshold: 0.15 }
+        );
+        reveals.forEach(el => observer.observe(el));
+
+        const dropdownBtn = document.querySelector('.dropdown-btn');
+        const dropdownContent = document.querySelector('.dropdown-content');
+        if (dropdownBtn && dropdownContent) {
+            dropdownBtn.addEventListener('click', (e) => { e.preventDefault(); dropdownContent.classList.toggle('show'); });
+            document.addEventListener('click', (e) => {
+                if (!dropdownBtn.contains(e.target) && !dropdownContent.contains(e.target))
+                    dropdownContent.classList.remove('show');
+            });
+        }
+
+
+    </script>
+
+</body>
+
+</html>
