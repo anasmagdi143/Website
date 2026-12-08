@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/anasm/AppData/Local/Temp/claude/s/215122165542/scratchpad/serve.js", "G:/Portofolio Website", "5173"],
+      "port": 5173
+    }
+  ]
+}

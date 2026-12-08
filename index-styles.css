@@ -160,7 +160,7 @@ section {
 
 .toolkit-row {
     display: grid;
-    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-columns: 104px minmax(0, 1fr);
     align-items: center;
     gap: 16px;
     padding-bottom: 12px;
@@ -174,9 +174,9 @@ section {
 
 .toolkit dt {
     font-family: var(--font-pixel);
-    font-size: 10px;
+    font-size: var(--fs-label);
     line-height: 1.4;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     color: var(--copper);
 }
 
@@ -290,7 +290,7 @@ footer {
     align-items: center;
     gap: 8px;
     font-family: var(--font-pixel);
-    font-size: 10px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     letter-spacing: 2px;
     color: var(--cyan);
@@ -353,7 +353,7 @@ footer {
 .feat-tab {
     padding: 8px 12px;
     font-family: var(--font-silk);
-    font-size: 13px;
+    font-size: var(--fs-label);
     line-height: 1.2;
     letter-spacing: 1px;
     color: var(--white);
@@ -431,7 +431,7 @@ footer {
     gap: 10px;
     padding: 10px 14px;
     font-family: var(--font-pixel);
-    font-size: 10px;
+    font-size: var(--fs-label);
     line-height: 1;
     letter-spacing: 2px;
     color: var(--bg);
@@ -462,7 +462,7 @@ footer {
     z-index: 1;
     padding: 7px 9px;
     font-family: var(--font-pixel);
-    font-size: 9px;
+    font-size: var(--fs-label);
     line-height: 1;
     letter-spacing: 1px;
     color: var(--accent);
@@ -537,7 +537,7 @@ footer {
     margin-top: 6px;
     padding: 14px 18px;
     font-family: var(--font-pixel);
-    font-size: 11px;
+    font-size: var(--fs-label);
     line-height: 1;
     letter-spacing: 2px;
     color: var(--bg);

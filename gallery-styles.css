@@ -28,7 +28,7 @@
     font-family: var(--font-vt);
     font-size: clamp(22px, 2.6vw, 32px);
     color: var(--cyan);
-    opacity: 0.6;
+    opacity: 0.75;
     margin-bottom: clamp(40px, 6vw, 72px);
     letter-spacing: 2px;
     text-align: center;
@@ -80,7 +80,7 @@
 .group-count {
     margin-left: auto;
     font-family: var(--font-silk);
-    font-size: 14px;
+    font-size: 16px;
     color: var(--copper);
     letter-spacing: 2px;
 }
@@ -127,7 +127,7 @@
     left: 10px;
     padding: 7px 9px;
     font-family: var(--font-pixel);
-    font-size: 9px;
+    font-size: var(--fs-label);
     line-height: 1;
     letter-spacing: 1px;
     color: var(--accent);
@@ -201,7 +201,7 @@
 .work-card-cta {
     margin-top: 4px;
     font-family: var(--font-pixel);
-    font-size: 11px;
+    font-size: var(--fs-label);
     letter-spacing: 2px;
     color: var(--accent);
     transition: letter-spacing 0.2s;
@@ -366,7 +366,7 @@ a.work-card:active {
 .case-fact dt {
     margin-bottom: 8px;
     font-family: var(--font-pixel);
-    font-size: 10px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     letter-spacing: 2px;
     color: var(--accent);
@@ -413,7 +413,7 @@ a.work-card:active {
 .case-text {
     max-width: 70ch;
     font-family: var(--font-body);
-    font-weight: bold;
+    font-weight: normal;
     font-size: clamp(16px, 1.5vw, 18px);
     line-height: 1.9;
     opacity: 0.88;
@@ -511,7 +511,7 @@ a.work-card:active {
     gap: 14px;
     transform: translate(-50%, -50%);
     font-family: var(--font-pixel);
-    font-size: clamp(9px, 1.2vw, 12px);
+    font-size: var(--fs-label);
     letter-spacing: 2px;
     white-space: nowrap;
     color: var(--white);
@@ -575,7 +575,7 @@ a.work-card:active {
 
 .case-pager-label {
     font-family: var(--font-pixel);
-    font-size: 10px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     letter-spacing: 2px;
     color: var(--cyan);
@@ -608,11 +608,11 @@ a.work-card:active {
         gap: 6px;
         margin-top: 18px;
         font-family: var(--font-pixel);
-        font-size: 9px;
+        font-size: var(--fs-label);
         line-height: 1.4;
         letter-spacing: 2px;
         color: var(--white);
-        opacity: 0.45;
+        opacity: 0.7;
     }
 }
 
@@ -695,7 +695,7 @@ a.work-card:active {
 .cert-view {
     padding: 10px 14px;
     font-family: var(--font-pixel);
-    font-size: 10px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     letter-spacing: 1px;
     color: var(--copper);
@@ -745,7 +745,7 @@ a.work-card:active {
 
     .cert-view {
         padding: 6px 8px;
-        font-size: 9px;
+        font-size: var(--fs-label);
     }
 }
 
@@ -758,11 +758,11 @@ a.work-card:active {
 
 .cert-meta {
     font-family: var(--font-vt);
-    font-size: 18px;
+    font-size: 20px;
     line-height: 1.1;
     letter-spacing: 2px;
     color: var(--white);
-    opacity: 0.55;
+    opacity: 0.7;
 }
 
 .cert-title {
@@ -784,7 +784,7 @@ a.work-card:active {
     margin-top: auto;
     padding: 8px 0 4px;
     font-family: var(--font-pixel);
-    font-size: 10px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     letter-spacing: 1px;
     color: var(--copper);
@@ -832,7 +832,7 @@ body:has(.cert-viewer[open]) {
     flex: 1;
     min-width: 0;
     font-family: var(--font-pixel);
-    font-size: 11px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     letter-spacing: 1px;
     color: var(--copper);
@@ -840,10 +840,10 @@ body:has(.cert-viewer[open]) {
 
 .cert-viewer-count {
     font-family: var(--font-pixel);
-    font-size: 10px;
+    font-size: var(--fs-label);
     letter-spacing: 1px;
     color: var(--white);
-    opacity: 0.55;
+    opacity: 0.7;
 }
 
 .cert-viewer-close,

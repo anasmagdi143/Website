@@ -9,12 +9,20 @@
     --purple: #A259FF;
     --red: #FF4757;
     --white: #E8E8D0;
-    --dim: #444440;
+    --dim: #444440;      /* borders, dividers, rules: never text (2:1) */
+    --muted: #8A8A7C;    /* quiet text: same warm grey, readable (5.6:1) */
+    --panel: #3A3A36;    /* retro window title bars */
 
     --font-pixel: 'Press Start 2P', monospace;
     --font-vt: 'VT323', monospace;
     --font-silk: 'Silkscreen', monospace;
     --font-body: 'Courier Prime', monospace;
+
+    /* Press Start 2P and Silkscreen are drawn on an 8-px grid, so they
+       only stay sharp at sizes that land on whole screen pixels: 12px
+       (sharp on every phone / retina screen), 16px, 24px... Below 12px
+       they smear and stop being readable, so 12px is the floor. */
+    --fs-label: 12px;
 
     /* Height of the fixed nav. main.js keeps it exact; this calc mirrors
        the nav's own sizing so the first paint is already close. */
@@ -583,7 +591,7 @@ nav.menu-open .nav-toggle-bar:nth-child(3) {
 .cv-hint-arrow {
     font-size: 14px;
     color: var(--copper);
-    opacity: 0.7;
+    opacity: 0.8;
     animation: bounceUp 1.2s ease-in-out infinite;
 }
 
@@ -591,7 +599,7 @@ nav.menu-open .nav-toggle-bar:nth-child(3) {
     font-family: var(--font-vt);
     font-size: 26px;
     color: var(--copper);
-    opacity: 0.6;
+    opacity: 0.8;
     letter-spacing: 2px;
 }
 
@@ -794,8 +802,8 @@ footer {
     text-align: center;
     padding: 32px;
     font-family: var(--font-silk);
-    font-size: 14px;
-    color: var(--dim);
+    font-size: 16px;
+    color: var(--muted);
     letter-spacing: 2px;
     border-top: 1px solid var(--dim);
 }
