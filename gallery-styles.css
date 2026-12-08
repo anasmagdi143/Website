@@ -1,17 +1,26 @@
 /* ═══════════════════════════════════════════════════
-   GALLERY & PROJECT-DETAIL STYLES
-   Used by: games.html, xrWorks.html, astra.html,
-            faceless.html, tides.html, ballLauncher.html
+   GALLERY & PROJECT-PAGE STYLES
+   Used by: games.html, xrWorks.html and every project page
+   (tides, faceless, astra, ballLauncher, ar-vps-app).
    ═══════════════════════════════════════════════════ */
 
-/* ═══ WORKS GALLERY ═══ */
+/* ═══ PROJECT ACCENTS ═══
+   Every project has its own colour from the site palette. Put one of
+   these classes on a card or a project page and everything inside
+   (badges, frames, buttons, section numbers) picks it up. */
+.accent-cyan   { --accent: var(--cyan);   --accent-rgb: 0, 229, 200; }
+.accent-purple { --accent: var(--purple); --accent-rgb: 162, 89, 255; }
+.accent-red    { --accent: var(--red);    --accent-rgb: 255, 71, 87; }
+.accent-copper { --accent: var(--copper); --accent-rgb: 200, 169, 122; }
+
+/* ═══ GAMES / XR LISTING PAGES ═══ */
 #gallery {
     /* clear the fixed nav at every screen size (it's taller on some) */
     padding-top: calc(var(--nav-h) + clamp(24px, 3vw, 32px));
+    padding-bottom: 100px;
+    max-width: 1100px;
     min-height: calc(100vh - 100px);
     min-height: calc(100svh - 100px);
-    text-align: center;
-    padding-bottom: 100px;
 }
 
 .gallery-heading {
@@ -20,6 +29,7 @@
     color: var(--copper);
     margin-bottom: 16px;
     line-height: 1.7;
+    text-align: center;
 }
 
 .gallery-sub {
@@ -27,194 +37,669 @@
     font-size: clamp(22px, 2.6vw, 32px);
     color: var(--cyan);
     opacity: 0.6;
-    margin-bottom: clamp(40px, 6vw, 80px);
+    margin-bottom: clamp(40px, 6vw, 72px);
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* A group of related projects: header bar + list of cards */
+.project-group {
+    padding: 0;
+    max-width: none;
+    margin-bottom: clamp(56px, 8vw, 96px);
+}
+
+.project-group:last-child {
+    margin-bottom: 0;
+}
+
+.group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 20px;
+    padding-bottom: 14px;
+    margin-bottom: clamp(20px, 3vw, 32px);
+    border-bottom: 2px solid var(--dim);
+}
+
+.group-title {
+    font-family: var(--font-pixel);
+    font-size: clamp(14px, 1.6vw, 18px);
+    color: var(--cyan);
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+.group-title::before {
+    content: '> ';
+    color: var(--copper);
+}
+
+.group-desc {
+    flex: 1 1 260px;
+    font-family: var(--font-vt);
+    font-size: clamp(20px, 2vw, 24px);
+    line-height: 1.2;
+    color: var(--white);
+    opacity: 0.7;
+}
+
+.group-count {
+    margin-left: auto;
+    font-family: var(--font-silk);
+    font-size: 14px;
+    color: var(--copper);
     letter-spacing: 2px;
 }
 
-.cards-container {
+.project-list {
     display: grid;
-    /* min(300px, 100%): cards shrink instead of overflowing on 320px phones */
-    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-    gap: clamp(24px, 4vw, 40px);
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 clamp(0px, 2vw, 20px);
+    gap: clamp(20px, 3vw, 32px);
 }
 
+/* Project card: image on the left, details on the right */
 .work-card {
-    background: rgba(13, 13, 13, 0.8);
-    border: 2px solid var(--dim);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    gap: clamp(20px, 3vw, 36px);
     align-items: center;
-    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    cursor: pointer;
+    padding: clamp(14px, 2vw, 20px);
+    background: rgba(13, 13, 13, 0.85);
+    border: 2px solid var(--dim);
     position: relative;
     text-decoration: none;
-}
-
-/* lift on hover (mouse only — no sticky lift after a tap) */
-@media (hover: hover) {
-    .work-card:hover {
-        transform: translateY(-8px);
-        border-color: var(--cyan);
-        box-shadow: 0 8px 0 0 rgba(0, 229, 200, 0.2);
-    }
-}
-
-/* press feedback on tap / click */
-a.work-card:active {
-    transform: translateY(-2px) scale(0.98);
-    border-color: var(--cyan);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .work-card-img {
-    width: 100%;
-    height: 200px;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
     background: var(--dim);
-    margin-bottom: 24px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: var(--font-vt);
-    color: var(--white);
-    opacity: 0.5;
-    font-size: 24px;
-    border: 1px dashed var(--white);
+    border: 1px solid rgba(var(--accent-rgb), 0.4);
 }
 
-/* Work card image container with a real image (no placeholder background) */
-.work-card-img--filled {
-    background: none;
-    border: none;
-    opacity: 1;
-}
-
-/* Image inside a filled work card */
-.work-card-img--filled img {
+.work-card-img img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Format badge pinned to the image corner: 3D, 2D, VR... */
+.work-card-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 7px 9px;
+    font-family: var(--font-pixel);
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 1px;
+    color: var(--accent);
+    background: var(--bg);
+    border: 2px solid var(--accent);
+}
+
+.work-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.work-card-meta {
+    font-family: var(--font-vt);
+    font-size: 20px;
+    line-height: 1.1;
+    letter-spacing: 2px;
+    color: var(--accent);
 }
 
 .work-card-title {
     font-family: var(--font-silk);
-    font-size: 24px;
-    color: var(--copper);
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.2;
     letter-spacing: 2px;
-    text-align: center;
+    color: var(--copper);
 }
 
-/* Card description text (replaces inline styles on <p> elements) */
-.work-card-desc {
-    color: var(--white);
-    opacity: 0.8;
+.work-card-role {
     font-family: var(--font-body);
-    text-align: center;
-    margin-top: 12px;
+    font-weight: bold;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--white);
+}
+
+.work-card-role::before {
+    content: '> ';
+    color: var(--accent);
+}
+
+.work-card-desc {
+    font-family: var(--font-body);
+    font-size: 15px;
     line-height: 1.6;
+    color: var(--white);
+    opacity: 0.75;
 }
 
-/* "Coming soon" placeholder card */
-.work-card--placeholder {
-    cursor: default;
+.work-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
 }
 
-/* "UNDER DEVELOPMENT / COMING SOON" label */
-.placeholder-label {
-    font-family: var(--font-pixel);
-    font-size: 10px;
-    color: var(--cyan);
-    letter-spacing: 2px;
-    line-height: 2.2;
-    text-align: center;
-    opacity: 0.85;
-}
-
-.placeholder-label-accent {
-    color: var(--copper);
+.work-card-tags li {
+    padding: 3px 10px;
+    font-family: var(--font-silk);
     font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    color: var(--white);
+    opacity: 0.85;
+    border: 1px solid var(--dim);
 }
 
-/* ═══ PROJECT DETAIL PAGES ═══ */
+.work-card-cta {
+    margin-top: 4px;
+    font-family: var(--font-pixel);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    transition: letter-spacing 0.2s;
+}
+
+/* press feedback on tap / click */
+a.work-card:active {
+    transform: translate(-1px, -1px) scale(0.99);
+    border-color: var(--accent);
+}
+
+/* ═══ PROJECT PAGES ═══ */
 #project-details {
-    padding-top: calc(var(--nav-h) + clamp(24px, 3vw, 32px));
+    padding-top: calc(var(--nav-h) + clamp(20px, 3vw, 32px));
     padding-bottom: 100px;
+    max-width: 1100px;
     min-height: calc(100vh - 100px);
     min-height: calc(100svh - 100px);
-    max-width: 900px;
-    margin: 0 auto;
 }
 
-/* Project title — large left-aligned heading */
-.project-title {
-    text-align: left;
-    font-size: clamp(26px, 5vw, 56px);
+/* "◄ ALL GAMES / GAME JAMS" trail back to the listing */
+.case-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-bottom: clamp(20px, 3vw, 32px);
+    font-family: var(--font-vt);
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: 2px;
+    color: var(--white);
 }
 
-/* Project body text */
-.project-body {
-    margin-bottom: clamp(40px, 6vw, 60px);
-    font-size: clamp(17px, 1.6vw, 20px);
-}
-
-/* Sub-headings like "Tools Used", "Trailer" */
-.project-subheading {
-    text-align: left;
-    font-size: 24px;
+.case-crumbs a {
     color: var(--cyan);
+    transition: color 0.15s;
+}
+
+.case-crumbs span {
+    opacity: 0.6;
+}
+
+/* Header: title, pitch and buttons beside the key art */
+.case-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+    margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+/* project with no key art yet */
+.case-head--solo {
+    grid-template-columns: 1fr;
+}
+
+.case-kicker {
+    margin-bottom: 8px;
+    font-family: var(--font-vt);
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: 3px;
+    color: var(--accent);
+}
+
+.case-title {
+    margin-bottom: 18px;
+    font-family: var(--font-pixel);
+    font-size: clamp(24px, 3.6vw, 44px);
+    line-height: 1.5;
+    color: var(--copper);
+}
+
+.case-pitch {
     margin-bottom: 24px;
+    font-family: var(--font-body);
+    font-weight: bold;
+    font-size: clamp(17px, 1.6vw, 20px);
+    line-height: 1.7;
+    opacity: 0.9;
 }
 
-/* Skill tags in project details (left-aligned) */
-.project-tags {
-    margin-bottom: clamp(48px, 7vw, 80px);
-    justify-content: flex-start;
+.case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-/* Video container for YouTube embeds */
-.video-container {
+.case-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px;
+    font-family: var(--font-pixel);
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 2px;
+    color: var(--bg);
+    background: var(--accent);
+    border: 2px solid var(--accent);
+    box-shadow: 4px 4px 0 0 rgba(var(--accent-rgb), 0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/* small stepped play triangle inside the button */
+.case-btn-icon {
+    width: 10px;
+    height: 12px;
+    flex: none;
+    background: currentColor;
+    clip-path: polygon(0 0, 34% 0, 34% 17%, 67% 17%, 67% 34%, 100% 34%,
+            100% 66%, 67% 66%, 67% 83%, 34% 83%, 34% 100%, 0 100%);
+}
+
+.case-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 0 rgba(var(--accent-rgb), 0.35);
+}
+
+.case-art {
     position: relative;
-    width: 100%;
-    aspect-ratio: 16/9;
-    margin-bottom: 40px;
+    margin: 0;
 }
 
-/* iframe inside the video container */
-.video-iframe {
+.case-art::before {
+    content: '';
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: -8px;
+    border: 2px dashed var(--accent);
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.case-art img {
+    display: block;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+}
+
+/* Quick facts strip: CONTEXT / ROLE / TOOLS ... */
+/* flex-wrap (not grid) so every row is filled edge to edge: no empty
+   grey cells when the facts don't divide evenly into the columns */
+.case-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-bottom: clamp(48px, 7vw, 80px);
+    background: var(--dim);
     border: 2px solid var(--dim);
 }
 
-/* ═══ GALLERY RESPONSIVE (≤1280px) ═══ */
+/* up to four per row; the wrap rule below drops it to two */
+.case-fact {
+    flex: 1 1 20%;
+    min-width: 0;
+    padding: 16px 20px;
+    background: var(--bg);
+}
+
+.case-fact dt {
+    margin-bottom: 8px;
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 2px;
+    color: var(--accent);
+}
+
+.case-fact dd {
+    font-family: var(--font-vt);
+    font-size: 24px;
+    line-height: 1.15;
+    color: var(--white);
+}
+
+/* Numbered sections: 01 TRAILER, 02 THE GAME, 03 MY ROLE */
+.case-section {
+    padding: 0;
+    max-width: none;
+    margin-bottom: clamp(48px, 7vw, 80px);
+}
+
+.case-section-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    font-family: var(--font-pixel);
+    font-size: clamp(15px, 2vw, 22px);
+    line-height: 1.6;
+    letter-spacing: 2px;
+    color: var(--white);
+}
+
+.case-section-num {
+    color: var(--accent);
+}
+
+/* dashed pixel rule that fills the rest of the line */
+.case-section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: repeating-linear-gradient(to right, var(--dim) 0 8px, transparent 8px 14px);
+}
+
+.case-text {
+    max-width: 70ch;
+    font-family: var(--font-body);
+    font-weight: bold;
+    font-size: clamp(16px, 1.5vw, 18px);
+    line-height: 1.9;
+    opacity: 0.88;
+}
+
+.case-text + .case-text,
+.case-text + .case-list,
+.case-list + .case-text {
+    margin-top: 18px;
+}
+
+.case-list {
+    display: grid;
+    gap: 12px;
+    max-width: 70ch;
+    list-style: none;
+}
+
+.case-list li {
+    position: relative;
+    padding-left: 28px;
+    font-family: var(--font-body);
+    font-size: clamp(16px, 1.5vw, 18px);
+    line-height: 1.7;
+    opacity: 0.9;
+}
+
+/* square pixel bullet in the project colour */
+.case-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+}
+
+.case-list strong {
+    color: var(--copper);
+}
+
+/* "COMING SOON" screen where there's no trailer yet */
+.case-empty {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 220px;
+    padding: 24px;
+    font-family: var(--font-pixel);
+    font-size: clamp(12px, 1.6vw, 16px);
+    letter-spacing: 3px;
+    text-align: center;
+    color: var(--accent);
+    border: 2px dashed var(--dim);
+}
+
+/* ═══ CLICK-TO-LOAD TRAILER ═══
+   Shows the YouTube thumbnail and only loads the real player (around a
+   megabyte of scripts) when someone presses play. Without JS the
+   thumbnail is a plain link to the video on YouTube. */
+.video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: 2px solid var(--accent);
+    box-shadow: 8px 8px 0 0 rgba(var(--accent-rgb), 0.18);
+}
+
+.video-facade {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.video-facade img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.65;
+    transition: opacity 0.2s, transform 0.4s ease;
+}
+
+/* pixel play button + label */
+.video-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-pixel);
+    font-size: clamp(9px, 1.2vw, 12px);
+    letter-spacing: 2px;
+    white-space: nowrap;
+    color: var(--white);
+    text-shadow: 2px 2px 0 var(--bg);
+}
+
+.video-play-icon {
+    position: relative;
+    width: clamp(56px, 8vw, 84px);
+    aspect-ratio: 4 / 3;
+    background: var(--accent);
+    box-shadow: 4px 4px 0 0 var(--bg);
+    transition: transform 0.15s;
+}
+
+/* stepped "play" triangle, so the button reads as pixel art */
+.video-play-icon::after {
+    content: '';
+    position: absolute;
+    inset: 22% 30% 22% 40%;
+    background: var(--bg);
+    clip-path: polygon(0 0, 34% 0, 34% 14%, 67% 14%, 67% 29%, 100% 29%,
+            100% 71%, 67% 71%, 67% 86%, 34% 86%, 34% 100%, 0 100%);
+}
+
+.video-facade:active .video-play-icon {
+    transform: scale(0.94);
+}
+
+.video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ═══ PREVIOUS / NEXT PROJECT ═══ */
+.case-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding-top: 32px;
+    border-top: 2px solid var(--dim);
+}
+
+.case-pager a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 20px;
+    background: rgba(13, 13, 13, 0.85);
+    border: 2px solid var(--dim);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.case-pager a.case-pager-next {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.case-pager-label {
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 2px;
+    color: var(--cyan);
+}
+
+.case-pager-title {
+    font-family: var(--font-silk);
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.3;
+    letter-spacing: 1px;
+    color: var(--copper);
+}
+
+.case-pager a:active {
+    border-color: var(--cyan);
+    transform: scale(0.98);
+}
+
+/* ═══ HOVER (mouse / trackpad only — nothing sticks after a tap) ═══ */
+@media (hover: hover) {
+    .work-card:hover {
+        transform: translate(-4px, -4px);
+        border-color: var(--accent);
+        box-shadow: 8px 8px 0 0 rgba(var(--accent-rgb), 0.25);
+    }
+
+    .work-card:hover .work-card-img img,
+    .video-facade:hover img {
+        transform: scale(1.04);
+    }
+
+    .work-card:hover .work-card-cta {
+        letter-spacing: 4px;
+    }
+
+    .case-crumbs a:hover {
+        color: var(--copper);
+    }
+
+    .case-btn:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 0 rgba(var(--accent-rgb), 0.35);
+    }
+
+    .video-facade:hover img {
+        opacity: 0.85;
+    }
+
+    .video-facade:hover .video-play-icon {
+        transform: scale(1.1);
+    }
+
+    .case-pager a:hover {
+        border-color: var(--cyan);
+        transform: translateY(-3px);
+    }
+}
+
+/* ═══ TABLETS & SMALL LAPTOPS (≤1280px) ═══ */
 @media (max-width: 1280px) {
     #project-details {
         padding-bottom: 60px;
     }
+}
 
-    .gallery-sub {
-        margin-bottom: 48px;
+/* ═══ TABLETS (≤900px): facts two per row, so four facts make 2 + 2 ═══ */
+@media (max-width: 900px) {
+    .case-fact {
+        flex-basis: 40%;
     }
 }
 
-/* ═══ GALLERY PHONES (≤768px) ═══ */
-@media (max-width: 768px) {
+/* ═══ NARROW SCREENS: stack cards and the project header (≤760px) ═══ */
+@media (max-width: 760px) {
     .work-card {
-        padding: 16px;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 14px;
     }
 
-    .work-card-img {
-        height: auto;
-        aspect-ratio: 16 / 9;
-        margin-bottom: 18px;
+    .group-count {
+        margin-left: 0;
     }
 
-    .work-card-title {
+    .case-head {
+        grid-template-columns: 1fr;
+    }
+
+    /* key art first on phones, then the title and pitch */
+    .case-art {
+        order: -1;
+        margin: 8px;
+    }
+
+    .case-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .case-fact {
+        padding: 14px 16px;
+    }
+}
+
+/* ═══ PHONES (≤480px) ═══ */
+@media (max-width: 480px) {
+    .case-pager {
+        grid-template-columns: 1fr;
+    }
+
+    .case-pager a.case-pager-next {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .case-crumbs {
         font-size: 20px;
     }
 }
