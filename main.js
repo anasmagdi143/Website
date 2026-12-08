@@ -191,6 +191,143 @@
     });
   }
 
+  /* ── Project pages: arrow-key shortcuts ─────────── *
+     Left / right arrow open the previous / next project, the same as
+     the PREVIOUS and NEXT links at the bottom. Skipped while typing,
+     with modifier keys held (Alt+Left is the browser's Back), or when
+     the key is already used by something else, such as tabs. */
+  const pager = document.querySelector('.case-pager');
+  if (pager) {
+    const prevLink = pager.querySelector('a:not(.case-pager-next)');
+    const nextLink = pager.querySelector('a.case-pager-next');
+    if (prevLink) prevLink.setAttribute('aria-keyshortcuts', 'ArrowLeft');
+    if (nextLink) nextLink.setAttribute('aria-keyshortcuts', 'ArrowRight');
+
+    document.addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const link = e.key === 'ArrowLeft' ? prevLink : e.key === 'ArrowRight' ? nextLink : null;
+      if (!link) return;
+      if (e.target instanceof Element &&
+        e.target.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="tab"], [role="slider"]')) return;
+      e.preventDefault();
+      link.click();
+    });
+
+    // Small hint under the pager; CSS only shows it on mouse + keyboard devices.
+    const hint = document.createElement('p');
+    hint.className = 'case-keys';
+    hint.setAttribute('aria-hidden', 'true');
+    hint.innerHTML = '<kbd><span class="key-arrow key-arrow-left"></span></kbd>' +
+      '<kbd><span class="key-arrow"></span></kbd>ARROW KEYS WORK TOO';
+    pager.after(hint);
+  }
+
+  /* ── Certificates: full-size viewer ─────────────── *
+     Opens the certificate in a <dialog>, with previous / next buttons and
+     the left / right arrow keys to move through them. Ctrl / Cmd /
+     Shift-click and middle-click still open the image in a new tab. Esc,
+     the X button or a click on the dark area around it closes it. */
+  const viewer = document.querySelector('.cert-viewer');
+  if (viewer && typeof viewer.showModal === 'function') {
+    const viewerImg = viewer.querySelector('.cert-viewer-img');
+    const viewerTitle = viewer.querySelector('.cert-viewer-title');
+    const viewerCount = viewer.querySelector('.cert-viewer-count');
+    const certLinks = Array.from(document.querySelectorAll('a[data-cert]'));
+    let current = 0;
+    let swapTimer = 0;
+
+    const fill = (i) => {
+      const link = certLinks[i];
+      viewerImg.src = link.href;
+      viewerImg.alt = link.dataset.cert + ' certificate';
+      viewerTitle.textContent = link.dataset.cert.toUpperCase();
+      if (viewerCount) viewerCount.textContent = (i + 1) + ' / ' + certLinks.length;
+    };
+
+    // Fade the current one out, swap, fade the new one in once it's ready.
+    const step = (dir) => {
+      current = (current + dir + certLinks.length) % certLinks.length;
+      clearTimeout(swapTimer);
+      if (reduceMotion) { fill(current); return; }
+      viewerImg.classList.add('is-switching');
+      swapTimer = setTimeout(() => {
+        fill(current);
+        const show = () => viewerImg.classList.remove('is-switching');
+        if (viewerImg.decode) viewerImg.decode().then(show, show);
+        else show();
+      }, 200);
+    };
+
+    certLinks.forEach((link, i) => {
+      link.addEventListener('click', (e) => {
+        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        clearTimeout(swapTimer);
+        viewerImg.classList.remove('is-switching');
+        current = i;
+        fill(i);
+        viewer.showModal();
+      });
+    });
+
+    const prev = viewer.querySelector('.cert-viewer-prev');
+    const next = viewer.querySelector('.cert-viewer-next');
+    if (certLinks.length < 2) {
+      if (prev) prev.hidden = true;
+      if (next) next.hidden = true;
+    }
+    if (prev) prev.addEventListener('click', () => step(-1));
+    if (next) next.addEventListener('click', () => step(1));
+
+    viewer.addEventListener('keydown', (e) => {
+      if (certLinks.length < 2) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    });
+
+    viewer.addEventListener('click', (e) => {
+      const r = viewer.getBoundingClientRect();
+      const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      if (outside && e.detail > 0) viewer.close();
+    });
+  }
+
+  /* ── 3D tilt (.tilt-3d) ─────────────────────────── *
+     Leans the element away from the pointer, up to data-tilt degrees
+     (7 by default). Mouse / trackpad only, and off for reduced motion. */
+  const canTilt = !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (canTilt) {
+    document.querySelectorAll('.tilt-3d').forEach((el) => {
+      const max = parseFloat(el.dataset.tilt) || 7;
+      let frame = 0;
+
+      el.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        // Measure from the centre with the untransformed size, so the
+        // tilt itself doesn't skew the reading.
+        const r = el.getBoundingClientRect();
+        const clamp = (v) => Math.min(1, Math.max(0, v));
+        const x = clamp((e.clientX - (r.left + r.width / 2)) / el.offsetWidth + 0.5);
+        const y = clamp((e.clientY - (r.top + r.height / 2)) / el.offsetHeight + 0.5);
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          el.classList.add('is-tilting');
+          el.style.setProperty('--ry', ((x - 0.5) * 2 * max).toFixed(2) + 'deg');
+          el.style.setProperty('--rx', ((0.5 - y) * 2 * max).toFixed(2) + 'deg');
+          el.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+          el.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+        });
+      });
+
+      el.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(frame);
+        el.classList.remove('is-tilting');
+        el.style.setProperty('--rx', '0deg');
+        el.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
   /* ── Pixel particle background ──────────────────── */
   const canvas = document.getElementById('particle-canvas');
   if (!canvas) return;

@@ -594,6 +594,395 @@ a.work-card:active {
     transform: scale(0.98);
 }
 
+/* keyboard hint under the pager, added by main.js. Hidden on touch
+   screens, where there are no arrow keys to press. */
+.case-keys {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .case-keys {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        margin-top: 18px;
+        font-family: var(--font-pixel);
+        font-size: 9px;
+        line-height: 1.4;
+        letter-spacing: 2px;
+        color: var(--white);
+        opacity: 0.45;
+    }
+}
+
+.case-keys kbd {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid currentColor;
+}
+
+.case-keys kbd:last-of-type {
+    margin-right: 8px;
+}
+
+.key-arrow {
+    width: 6px;
+    height: 8px;
+    background: currentColor;
+    clip-path: polygon(0 0, 34% 0, 34% 20%, 67% 20%, 67% 40%, 100% 40%,
+            100% 60%, 67% 60%, 67% 80%, 34% 80%, 34% 100%, 0 100%);
+}
+
+.key-arrow-left {
+    transform: scaleX(-1);
+}
+
+/* ═══ CERTIFICATES PAGE ═══
+   One row of cards, all in the same copper + white. Hovering a card
+   lifts it, brings the certificate to full colour with a slow zoom and
+   fades in a VIEW CERTIFICATE button. Pressing the image opens the
+   viewer below (main.js); without JS it opens the image itself. */
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2.5vw, 28px);
+    margin-top: clamp(24px, 4vw, 48px);
+}
+
+.cert-card {
+    --accent: var(--copper);
+    --accent-rgb: 200, 169, 122;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: clamp(12px, 1.5vw, 16px);
+    background: rgba(13, 13, 13, 0.85);
+    border: 2px solid var(--dim);
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.cert-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid var(--dim);
+}
+
+.cert-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.5s;
+}
+
+/* layer over the image that holds the VIEW CERTIFICATE button */
+.cert-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    transition: opacity 0.35s;
+}
+
+.cert-view {
+    padding: 10px 14px;
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    color: var(--copper);
+    background: rgba(13, 13, 13, 0.85);
+    border: 2px solid var(--copper);
+    box-shadow: 3px 3px 0 0 rgba(200, 169, 122, 0.3);
+}
+
+/* mouse / trackpad: the image waits a little dim and the button stays
+   hidden until the card is hovered (or the image gets keyboard focus) */
+@media (hover: hover) {
+    .cert-thumb img {
+        filter: brightness(0.8) grayscale(15%);
+    }
+
+    .cert-overlay {
+        opacity: 0;
+        background: rgba(13, 13, 13, 0.45);
+        -webkit-backdrop-filter: blur(2px);
+        backdrop-filter: blur(2px);
+    }
+
+    .cert-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--copper);
+        box-shadow: 8px 8px 0 0 rgba(200, 169, 122, 0.18);
+    }
+
+    .cert-card:hover .cert-thumb img,
+    .cert-thumb:focus-visible img {
+        transform: scale(1.04);
+        filter: none;
+    }
+
+    .cert-card:hover .cert-overlay,
+    .cert-thumb:focus-visible .cert-overlay {
+        opacity: 1;
+    }
+}
+
+/* touch screens can't hover, so the button sits in the corner */
+@media (hover: none) {
+    .cert-overlay {
+        align-items: flex-end;
+        justify-content: flex-end;
+    }
+
+    .cert-view {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+}
+
+.cert-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cert-meta {
+    font-family: var(--font-vt);
+    font-size: 18px;
+    line-height: 1.1;
+    letter-spacing: 2px;
+    color: var(--white);
+    opacity: 0.55;
+}
+
+.cert-title {
+    font-family: var(--font-silk);
+    font-size: clamp(18px, 1.7vw, 22px);
+    line-height: 1.2;
+    letter-spacing: 1px;
+    color: var(--copper);
+}
+
+.cert-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.75;
+}
+
+.cert-project {
+    width: fit-content;
+    margin-top: auto;
+    padding: 8px 0 4px;
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    color: var(--copper);
+    border-bottom: 2px dashed var(--copper);
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.cert-project:active {
+    color: var(--white);
+    border-color: var(--white);
+}
+
+/* ── full-size viewer ── */
+.cert-viewer {
+    width: min(94vw, 1100px);
+    max-width: none;
+    max-height: 92vh;
+    max-height: 92svh;
+    margin: auto;
+    padding: 12px;
+    color: var(--white);
+    background: var(--bg);
+    border: 2px solid var(--copper);
+    box-shadow: 8px 8px 0 0 rgba(200, 169, 122, 0.25);
+}
+
+.cert-viewer::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+body:has(.cert-viewer[open]) {
+    overflow: hidden;
+}
+
+.cert-viewer-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.cert-viewer-title {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-pixel);
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    color: var(--copper);
+}
+
+.cert-viewer-count {
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--white);
+    opacity: 0.55;
+}
+
+.cert-viewer-close,
+.cert-viewer-nav {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    font-family: var(--font-pixel);
+    font-size: 14px;
+    color: var(--copper);
+    background: rgba(13, 13, 13, 0.85);
+    border: 2px solid var(--copper);
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s;
+}
+
+.cert-viewer-close:active,
+.cert-viewer-nav:active {
+    color: var(--bg);
+    background: var(--copper);
+}
+
+.cert-viewer-stage {
+    position: relative;
+}
+
+.cert-viewer-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(92vh - 90px);
+    max-height: calc(92svh - 90px);
+    object-fit: contain;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* swapped out while moving to the previous / next certificate */
+.cert-viewer-img.is-switching {
+    opacity: 0;
+    transform: scale(0.96);
+}
+
+.cert-viewer-nav {
+    position: absolute;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translateY(-50%);
+}
+
+.cert-viewer-nav[hidden] {
+    display: none;
+}
+
+.cert-viewer-prev {
+    left: 8px;
+}
+
+.cert-viewer-next {
+    right: 8px;
+}
+
+.cert-viewer-arrow {
+    width: 8px;
+    height: 10px;
+    background: currentColor;
+    clip-path: polygon(0 0, 34% 0, 34% 20%, 67% 20%, 67% 40%, 100% 40%,
+            100% 60%, 67% 60%, 67% 80%, 34% 80%, 34% 100%, 0 100%);
+}
+
+.cert-viewer-arrow-left {
+    transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .cert-viewer[open] {
+        animation: certIn 0.3s ease;
+    }
+
+    .cert-viewer[open] .cert-viewer-img {
+        animation: certImgIn 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+}
+
+@keyframes certIn {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes certImgIn {
+    from {
+        transform: scale(0.95);
+    }
+}
+
+@media (hover: hover) {
+    .cert-project:hover {
+        color: var(--white);
+        border-color: var(--white);
+    }
+
+    .cert-viewer-close:hover,
+    .cert-viewer-nav:hover {
+        color: var(--bg);
+        background: var(--copper);
+    }
+}
+
+/* one column on tablets and phones */
+@media (max-width: 900px) {
+    .cert-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .cert-viewer {
+        padding: 8px;
+    }
+
+    .cert-viewer-nav {
+        width: 36px;
+        height: 36px;
+    }
+
+    .cert-viewer-prev {
+        left: 4px;
+    }
+
+    .cert-viewer-next {
+        right: 4px;
+    }
+}
+
 /* ═══ HOVER (mouse / trackpad only — nothing sticks after a tap) ═══ */
 @media (hover: hover) {
     .work-card:hover {

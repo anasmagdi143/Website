@@ -105,6 +105,72 @@ img {
 .accent-red    { --accent: var(--red);    --accent-rgb: 255, 71, 87; }
 .accent-copper { --accent: var(--copper); --accent-rgb: 200, 169, 122; }
 
+/* ═══ PAGE TRANSITION ═══
+   Moving between pages wipes the new page in from the left with a
+   stepped, pixel-staircase edge while the nav stays put. Browsers
+   without cross-page view transitions just change page as normal,
+   and it's off for anyone whose device asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    nav {
+        view-transition-name: site-nav;
+    }
+
+    ::view-transition-old(root) {
+        animation: none;
+    }
+
+    ::view-transition-new(root) {
+        animation: pixelWipe 0.5s steps(10, end) both;
+    }
+}
+
+@keyframes pixelWipe {
+    from {
+        clip-path: polygon(0 0, 0% 0, 0% 12.5%, -4% 12.5%, -4% 25%, -8% 25%, -8% 37.5%, -12% 37.5%, -12% 50%, -16% 50%, -16% 62.5%, -20% 62.5%, -20% 75%, -24% 75%, -24% 87.5%, -28% 87.5%, -28% 100%, 0 100%);
+    }
+
+    to {
+        clip-path: polygon(0 0, 128% 0, 128% 12.5%, 124% 12.5%, 124% 25%, 120% 25%, 120% 37.5%, 116% 37.5%, 116% 50%, 112% 50%, 112% 62.5%, 108% 62.5%, 108% 75%, 104% 75%, 104% 87.5%, 100% 87.5%, 100% 100%, 0 100%);
+    }
+}
+
+/* ═══ 3D TILT ═══
+   Our own take on daisyUI's "Hover 3D" card: the element leans away
+   from the mouse pointer, with a soft glare that follows it. main.js
+   sets the angles, only on mouse / trackpad devices and never when the
+   device asks for reduced motion, so touch screens see a flat image. */
+.tilt-3d {
+    --rx: 0deg;
+    --ry: 0deg;
+    --gx: 50%;
+    --gy: 50%;
+    position: relative;
+    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tilt-3d.is-tilting {
+    transition-duration: 0.1s;
+}
+
+.tilt-3d::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.16), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.tilt-3d.is-tilting::after {
+    opacity: 1;
+}
+
 /* ═══ NAV ═══ */
 nav {
     position: fixed;
@@ -121,6 +187,11 @@ nav {
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
     border-bottom: 1px solid var(--dim);
+}
+
+/* the logo never gets squashed by the links */
+nav > a:first-child {
+    flex: none;
 }
 
 .nav-logo {
@@ -144,6 +215,7 @@ nav {
 .nav-links li a,
 .nav-links .dropdown-btn {
     color: var(--purple);
+    white-space: nowrap;
     padding: 6px 12px;
     display: inline-block;
     transition: color 0.15s, transform 0.15s;
@@ -175,6 +247,30 @@ nav {
     background-repeat: no-repeat;
     background-position: center;
     image-rendering: pixelated;
+}
+
+/* CONTACT stands out as a button, with no star in front of it */
+.nav-links li:has(+ .nav-cta)::after {
+    display: none;
+}
+
+.nav-links .nav-cta {
+    margin-left: clamp(10px, 1.4vw, 24px);
+}
+
+.nav-links .nav-cta a {
+    padding: 6px 14px;
+    color: var(--copper);
+    border: 2px solid var(--copper);
+    box-shadow: 3px 3px 0 0 rgba(200, 169, 122, 0.3);
+    transition: color 0.15s, background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.nav-links .nav-cta a:active {
+    color: var(--bg);
+    background: var(--copper);
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 0 rgba(200, 169, 122, 0.3);
 }
 
 .dropdown {
@@ -732,6 +828,13 @@ footer {
         transform: scale(1.1);
     }
 
+    .nav-links .nav-cta a:hover {
+        color: var(--bg);
+        background: var(--copper);
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 0 rgba(200, 169, 122, 0.3);
+    }
+
     .dropdown-content li a:hover {
         background: var(--dim);
         color: var(--cyan);
@@ -881,6 +984,42 @@ footer {
     }
 }
 
+/* ═══ TABLETS & SMALL LAPTOPS (769–1100px) ═══ */
+/* five links plus the CONTACT button get tight here, so the nav text
+   tightens up instead of wrapping or squashing the logo */
+@media (min-width: 769px) and (max-width: 1100px) {
+    .nav-links {
+        font-size: clamp(14px, 1.7vw, 18px);
+        letter-spacing: 2px;
+    }
+
+    .nav-links li a,
+    .nav-links .dropdown-btn {
+        padding: 6px 8px;
+    }
+
+    .nav-links li:not(:last-child)::after {
+        width: 12px;
+        height: 12px;
+        margin: 0 4px;
+    }
+
+    .nav-links .nav-cta {
+        margin-left: 8px;
+    }
+
+    .nav-links .nav-cta a {
+        padding: 6px 10px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+    .nav-links {
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+}
+
 /* ═══ SHORT LANDSCAPE (phones held sideways) ═══ */
 /* slimmer nav so it doesn't eat a fifth of a 390px-tall screen */
 @media (max-height: 500px) and (orientation: landscape) and (min-width: 769px) {
@@ -954,6 +1093,11 @@ footer {
 
     .nav-links li:last-child {
         border-bottom: 0;
+    }
+
+    /* CONTACT: a full-width button at the bottom of the panel */
+    .nav-links .nav-cta {
+        margin: 14px 0 0;
     }
 
     .nav-links li:not(:last-child)::after {
