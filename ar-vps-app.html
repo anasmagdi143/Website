@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="logo.png" />
+    <meta name="theme-color" content="#0D0D0D" />
+    <link rel="icon" type="image/png" href="logo-res3.png" />
     <title>AR VPS App — ANAS</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,19 +16,24 @@
 
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="gallery-styles.css" />
+
+    <script src="main.js" defer></script>
 </head>
 
 <body>
 
     <nav>
-        <a href="index.html"><img class="nav-logo" src="logo.PNG" alt="ANAS Logo" /></a>
+        <a href="index.html"><img class="nav-logo" src="logo.PNG" alt="ANAS — home" width="564" height="205" /></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+        </button>
 
-        <ul class="nav-links">
+        <ul class="nav-links" id="nav-menu">
             <li><a href="index.html#about">ABOUT</a></li>
             <li><a href="skills.html">SKILLS</a></li>
             <li class="dropdown">
-                <a href="#" class="dropdown-btn">WORKS <span class="dropdown-arrow">▼</span></a>
-                <ul class="dropdown-content">
+                <button type="button" class="dropdown-btn" aria-expanded="false" aria-controls="works-menu">WORKS <span class="dropdown-arrow" aria-hidden="true">▼</span></button>
+                <ul class="dropdown-content" id="works-menu">
                     <li><a href="games.html">GAMES</a></li>
                     <li><a href="xrWorks.html">XR</a></li>
                 </ul>
@@ -68,83 +74,6 @@
     </footer>
 
     <canvas id="particle-canvas"></canvas>
-
-    <script>
-        const canvas = document.getElementById('particle-canvas');
-        const ctx = canvas.getContext('2d');
-        const COLORS = ['#00E5C8', '#A259FF', '#C8A97A', '#00E5C8', '#00E5C8'];
-        const PARTICLE_COUNT = 80;
-        let particles = [];
-
-        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-        window.addEventListener('resize', resize);
-        resize();
-
-        function randomBetween(a, b) { return a + Math.random() * (b - a); }
-
-        function createParticle() {
-            return {
-                x: randomBetween(0, canvas.width),
-                y: randomBetween(0, canvas.height),
-                size: Math.random() < 0.5 ? 1 : 2,
-                color: COLORS[Math.floor(Math.random() * COLORS.length)],
-                vx: randomBetween(-0.25, 0.25),
-                vy: randomBetween(-0.4, -0.1),
-                alpha: randomBetween(0.1, 0.7),
-                alphaDir: Math.random() < 0.5 ? 0.004 : -0.004,
-                alphaMin: 0.05,
-                alphaMax: randomBetween(0.4, 0.8),
-            };
-        }
-
-        for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(createParticle());
-
-        function tick() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach((p, i) => {
-                p.x += p.vx; p.y += p.vy; p.alpha += p.alphaDir;
-                if (p.alpha >= p.alphaMax) p.alphaDir = -Math.abs(p.alphaDir);
-                if (p.alpha <= p.alphaMin) p.alphaDir = Math.abs(p.alphaDir);
-                if (p.y < -4 || p.x < -4 || p.x > canvas.width + 4) {
-                    particles[i] = createParticle(); particles[i].y = canvas.height + 4;
-                }
-                ctx.globalAlpha = p.alpha;
-                ctx.fillStyle = p.color;
-                ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
-            });
-            ctx.globalAlpha = 1;
-            requestAnimationFrame(tick);
-        }
-        tick();
-    </script>
-
-    <script>
-        const reveals = document.querySelectorAll('.reveal');
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((e, i) => {
-                    if (e.isIntersecting) {
-                        setTimeout(() => e.target.classList.add('visible'), i * 80);
-                        observer.unobserve(e.target);
-                    }
-                });
-            },
-            { threshold: 0.15 }
-        );
-        reveals.forEach(el => observer.observe(el));
-
-        const dropdownBtn = document.querySelector('.dropdown-btn');
-        const dropdownContent = document.querySelector('.dropdown-content');
-        if (dropdownBtn && dropdownContent) {
-            dropdownBtn.addEventListener('click', (e) => { e.preventDefault(); dropdownContent.classList.toggle('show'); });
-            document.addEventListener('click', (e) => {
-                if (!dropdownBtn.contains(e.target) && !dropdownContent.contains(e.target))
-                    dropdownContent.classList.remove('show');
-            });
-        }
-
-
-    </script>
 
 </body>
 

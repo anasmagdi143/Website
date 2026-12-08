@@ -15,6 +15,10 @@
     --font-vt: 'VT323', monospace;
     --font-silk: 'Silkscreen', monospace;
     --font-body: 'Courier Prime', monospace;
+
+    /* Height of the fixed nav. main.js keeps it exact; this calc mirrors
+       the nav's own sizing so the first paint is already close. */
+    --nav-h: calc(max(clamp(40px, 4vw, 56px), clamp(16px, 1.8vw, 24px) * 1.7 + 12px) + 2 * clamp(16px, 2.5vw, 32px) + 1px);
 }
 
 *,
@@ -27,6 +31,11 @@
 
 html {
     scroll-behavior: smooth;
+    /* anchor jumps (#about, #contact) land below the fixed nav, not under it */
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+    /* stop iOS from inflating text when a phone is turned sideways */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
@@ -36,6 +45,8 @@ body {
     font-size: 16px;
     line-height: 1.7;
     overflow-x: hidden;
+    /* on-brand tap flash on touch screens instead of the default grey */
+    -webkit-tap-highlight-color: rgba(0, 229, 200, 0.15);
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='4' height='4' fill='%2300E5C8'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%2300E5C8'/%3E%3Crect x='8' y='8' width='4' height='4' fill='%2300E5C8'/%3E%3Crect x='12' y='12' width='4' height='4' fill='%2300E5C8'/%3E%3C/svg%3E") 0 0, crosshair;
 }
 
@@ -94,14 +105,16 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 32px 80px;
+    /* fluid sizing (same on every page, so the nav never jumps between pages) */
+    padding: clamp(16px, 2.5vw, 32px) clamp(24px, 5.5vw, 80px);
     background: rgba(13, 13, 13, 0.92);
+    -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
     border-bottom: 1px solid var(--dim);
 }
 
 .nav-logo {
-    height: 56px;
+    height: clamp(40px, 4vw, 56px);
     width: auto;
     display: block;
     image-rendering: pixelated;
@@ -109,29 +122,31 @@ nav {
     transition: transform 0.2s;
 }
 
-.nav-logo:hover {
-    transform: scale(1.05);
-}
-
 .nav-links {
     display: flex;
     gap: 0;
     list-style: none;
     font-family: var(--font-silk);
-    font-size: 24px;
+    font-size: clamp(16px, 1.8vw, 24px);
     letter-spacing: 3px;
 }
 
-.nav-links li a {
+.nav-links li a,
+.nav-links .dropdown-btn {
     color: var(--purple);
     padding: 6px 12px;
     display: inline-block;
     transition: color 0.15s, transform 0.15s;
 }
 
-.nav-links li a:hover {
-    color: var(--cyan);
-    transform: scale(1.1);
+/* WORKS is a <button>: strip browser button styling so it matches the links */
+.dropdown-btn {
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
 }
 
 .nav-links li {
@@ -145,7 +160,7 @@ nav {
     width: 14px;
     height: 14px;
     margin: 0 8px;
-    background-image: url('star.png');
+    background-image: url('star-48.png');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -180,6 +195,18 @@ nav {
     animation: fadeUpDropdown 0.2s ease forwards;
 }
 
+@keyframes menuDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 @keyframes fadeUpDropdown {
     from {
         opacity: 0;
@@ -208,16 +235,59 @@ nav {
     color: var(--white);
 }
 
-.dropdown-content li a:hover {
-    background: var(--dim);
-    color: var(--cyan);
-    transform: scale(1.05);
-}
-
 /* Dropdown arrow (▼) — replaces inline style="font-size: 12px; vertical-align: middle;" */
 .dropdown-arrow {
+    display: inline-block;
     font-size: 12px;
     vertical-align: middle;
+    transition: transform 0.2s;
+}
+
+.dropdown-btn[aria-expanded="true"] .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* ═══ MOBILE MENU BUTTON (shown ≤768px) ═══ */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: 2px solid var(--purple);
+    color: var(--purple);
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.nav-toggle-bar {
+    display: block;
+    width: 20px;
+    height: 3px;
+    background: currentColor;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+/* bars fold into an X while the menu is open */
+nav.menu-open .nav-toggle {
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+nav.menu-open .nav-toggle-bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+nav.menu-open .nav-toggle-bar:nth-child(2) {
+    opacity: 0;
+}
+
+nav.menu-open .nav-toggle-bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
 }
 
 /* ═══ HERO ═══ */
@@ -318,10 +388,6 @@ nav {
     transition: transform 0.3s ease;
 }
 
-.hero-character:hover {
-    transform: scale(1.10);
-}
-
 /* ═══ ABOUT ═══ */
 #about {
     display: grid;
@@ -365,11 +431,6 @@ nav {
     transition: background 0.15s, color 0.15s;
 }
 
-.tag:hover {
-    background: var(--cyan);
-    color: var(--bg);
-}
-
 .about-image-box {
     position: relative;
     left: 90px;
@@ -401,13 +462,8 @@ nav {
     padding: 14px 0;
     text-align: center;
     letter-spacing: 4px;
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.2s, color 0.2s, transform 0.1s;
     cursor: pointer;
-}
-
-.cv-btn:hover {
-    background: var(--copper);
-    color: var(--bg);
 }
 
 .cv-hint {
@@ -498,12 +554,6 @@ nav {
     gap: 14px;
 }
 
-.category-btn:hover {
-    background: var(--cyan);
-    color: var(--bg);
-    transform: scale(1.05);
-}
-
 /* Shared pixel controller styles for ::before and ::after */
 .games-btn::before,
 .games-btn::after {
@@ -545,11 +595,6 @@ nav {
         8px 8px 0 0 #00E5C8,
         16px 4px 0 0 #FF4757,
         20px 8px 0 0 #FF4757;
-}
-
-.games-btn:hover::before,
-.games-btn:hover::after {
-    opacity: 1;
 }
 
 /* 3D isometric cube pixel art for XR button */
@@ -602,11 +647,6 @@ nav {
         12px 16px 0 0 #E8E8D0;
 }
 
-.xr-btn:hover::before,
-.xr-btn:hover::after {
-    opacity: 1;
-}
-
 /* ═══ CONTACT ═══ */
 #contact {
     text-align: center;
@@ -624,11 +664,6 @@ nav {
     transition: color 0.2s;
 }
 
-.contact-email:hover {
-    color: var(--copper);
-    border-color: var(--copper);
-}
-
 .social-links {
     display: flex;
     justify-content: center;
@@ -644,13 +679,8 @@ nav {
     border: 1px solid var(--dim);
     padding: 26px 56px;
     letter-spacing: 3px;
-    transition: border-color 0.2s, color 0.2s;
+    transition: border-color 0.2s, color 0.2s, transform 0.1s;
     cursor: pointer;
-}
-
-.social-btn:hover {
-    border-color: var(--purple);
-    color: var(--purple);
 }
 
 /* ═══ FOOTER ═══ */
@@ -676,18 +706,125 @@ footer {
     transform: translateY(0);
 }
 
+/* ═══ INTERACTION STATES ═══
+   Hover effects only apply on devices that can really hover (mouse /
+   trackpad), so they don't get stuck "on" after a tap on phones and
+   tablets. Touch gets press feedback via :active instead, and keyboard
+   users get a visible :focus-visible ring. */
+@media (hover: hover) {
+    .nav-logo:hover {
+        transform: scale(1.05);
+    }
+
+    .nav-links li a:hover,
+    .nav-links .dropdown-btn:hover {
+        color: var(--cyan);
+        transform: scale(1.1);
+    }
+
+    .dropdown-content li a:hover {
+        background: var(--dim);
+        color: var(--cyan);
+        transform: scale(1.05);
+    }
+
+    .hero-character:hover {
+        transform: scale(1.10);
+    }
+
+    .tag:hover {
+        background: var(--cyan);
+        color: var(--bg);
+    }
+
+    .cv-btn:hover {
+        background: var(--copper);
+        color: var(--bg);
+    }
+
+    .category-btn:hover {
+        background: var(--cyan);
+        color: var(--bg);
+        transform: scale(1.05);
+    }
+
+    .games-btn:hover::before,
+    .games-btn:hover::after,
+    .xr-btn:hover::before,
+    .xr-btn:hover::after {
+        opacity: 1;
+    }
+
+    .contact-email:hover {
+        color: var(--copper);
+        border-color: var(--copper);
+    }
+
+    .social-btn:hover {
+        border-color: var(--purple);
+        color: var(--purple);
+    }
+}
+
+/* keyboard focus: pixel-dashed ring in the accent colour */
+:focus-visible {
+    outline: 2px dashed var(--cyan);
+    outline-offset: 4px;
+}
+
+/* press feedback — a tap on touch screens, a click on desktop */
+.tag:active {
+    background: var(--cyan);
+    color: var(--bg);
+}
+
+.cv-btn:active {
+    background: var(--copper);
+    color: var(--bg);
+    transform: scale(0.97);
+}
+
+.category-btn:active {
+    background: var(--cyan);
+    color: var(--bg);
+    transform: scale(0.97);
+}
+
+.social-btn:active {
+    border-color: var(--purple);
+    color: var(--purple);
+    transform: scale(0.97);
+}
+
+.contact-email:active {
+    color: var(--copper);
+    border-color: var(--copper);
+}
+
+.nav-links li a:active,
+.nav-links .dropdown-btn:active {
+    color: var(--cyan);
+}
+
+.nav-toggle:active {
+    transform: scale(0.92);
+}
+
+/* Touch screens can't hover, so the pixel icons on the GAMES / XR
+   buttons are shown all the time instead of never. */
+@media (hover: none) {
+
+    .games-btn::before,
+    .games-btn::after,
+    .xr-btn::before,
+    .xr-btn::after {
+        opacity: 1;
+    }
+}
+
 /* ═══ LAPTOP / 14-INCH (≤1280px) ═══ */
 @media (max-width: 1280px) {
-    nav {
-        padding: 20px 40px;
-    }
-
-    .nav-logo {
-        height: 48px;
-    }
-
     .nav-links {
-        font-size: 18px;
         letter-spacing: 2px;
     }
 
@@ -734,23 +871,128 @@ footer {
     }
 }
 
-/* ═══ RESPONSIVE (≤768px) ═══ */
-@media (max-width: 768px) {
+/* ═══ SHORT LANDSCAPE (phones held sideways) ═══ */
+/* slimmer nav so it doesn't eat a fifth of a 390px-tall screen */
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 769px) {
+    :root {
+        --nav-h: 55px;
+    }
+
     nav {
-        padding: 16px 12px;
-        flex-direction: column;
-        gap: 12px;
+        padding-top: 8px;
+        padding-bottom: 8px;
     }
 
     .nav-logo {
-        height: 40px;
+        height: 32px;
     }
 
     .nav-links {
-        font-size: 14px;
-        gap: 0;
-        flex-wrap: wrap;
+        font-size: 15px;
+    }
+}
+
+/* ═══ RESPONSIVE (≤768px) ═══ */
+@media (max-width: 768px) {
+    :root {
+        --nav-h: 65px;
+    }
+
+    /* compact one-row header: logo left, menu button right
+       (was a two-row stack taking ~155px — a fifth of a phone screen) */
+    nav {
+        padding: 10px 16px;
+    }
+
+    .nav-logo {
+        height: 36px;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    /* the links live in a panel that drops down under the header */
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        padding: 8px 24px 20px;
+        background: rgba(13, 13, 13, 0.97);
+        border-bottom: 1px solid var(--dim);
+        font-size: 18px;
+        letter-spacing: 3px;
+        text-align: center;
+        max-height: calc(100svh - var(--nav-h));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    nav.menu-open .nav-links {
+        display: flex;
+        animation: menuDrop 0.2s ease;
+    }
+
+    .nav-links li {
+        flex-direction: column;
+        align-items: stretch;
+        border-bottom: 1px dashed var(--dim);
+    }
+
+    .nav-links li:last-child {
+        border-bottom: 0;
+    }
+
+    .nav-links li:not(:last-child)::after {
+        display: none;
+    }
+
+    /* big, full-width tap targets */
+    .nav-links li a,
+    .nav-links .dropdown-btn {
+        display: flex;
+        align-items: center;
         justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 56px;
+        padding: 12px;
+    }
+
+    /* no zoom-on-hover inside the panel (it would overflow it) */
+    .nav-links li a:hover,
+    .nav-links .dropdown-btn:hover,
+    .dropdown-content li a:hover {
+        transform: none;
+    }
+
+    /* WORKS sub-links open inline, inside the panel */
+    .dropdown-content {
+        position: static;
+        transform: none;
+        min-width: 0;
+        margin: 0 0 12px;
+        padding: 4px 0;
+        background: rgba(68, 68, 64, 0.25);
+        border: 0;
+        box-shadow: none;
+    }
+
+    .dropdown-content.show {
+        animation: none;
+    }
+
+    .dropdown-content li {
+        border-bottom: 0;
+    }
+
+    .dropdown-content li a {
+        min-height: 48px;
+        font-size: 16px;
+        color: var(--white);
     }
 
     .hero-inner {
