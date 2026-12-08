@@ -106,6 +106,42 @@
     reveals.forEach((el) => observer.observe(el));
   }
 
+  /* ── Click-to-load trailers ─────────────────────── *
+     Project pages show the YouTube thumbnail and only swap in the real
+     player when someone presses play, so the page doesn't download the
+     player's scripts up front. Without JS the thumbnail just links to
+     the video on YouTube. */
+  function playTrailer(facade) {
+    if (!facade || !facade.isConnected) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' +
+      encodeURIComponent(facade.dataset.yt) + '?autoplay=1&rel=0';
+    iframe.title = facade.dataset.title || 'Video';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    iframe.allowFullscreen = true;
+    facade.replaceWith(iframe);
+    iframe.focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll('.video-facade[data-yt]').forEach((facade) => {
+    facade.addEventListener('click', (e) => {
+      e.preventDefault();
+      playTrailer(facade);
+    });
+  });
+
+  // "► PLAY TRAILER" buttons scroll down to the trailer and start it.
+  document.querySelectorAll('[data-play]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const target = document.getElementById(btn.dataset.play);
+      const facade = target && target.querySelector('.video-facade[data-yt]');
+      if (!facade) return; // already playing: the plain #anchor jump is enough
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      playTrailer(facade);
+    });
+  });
+
   /* ── Pixel particle background ──────────────────── */
   const canvas = document.getElementById('particle-canvas');
   if (!canvas) return;
