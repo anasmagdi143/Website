@@ -7,18 +7,7 @@ section {
     padding: clamp(72px, 10vw, 100px) clamp(20px, 5vw, 48px);
 }
 
-/* Override nav padding with fluid values */
-nav {
-    padding: clamp(16px, 2.5vw, 32px) clamp(24px, 5.5vw, 80px);
-}
-
-.nav-logo {
-    height: clamp(40px, 4vw, 56px);
-}
-
-.nav-links {
-    font-size: clamp(16px, 1.8vw, 24px);
-}
+/* (nav sizing now lives in styles.css so every page shares it) */
 
 /* ═══ HERO (index overrides) ═══ */
 #hero {
@@ -30,6 +19,8 @@ nav {
     /* nudged down from 33% — sat too high on 16:10 laptops (e.g. Zephyrus G14) */
     top: 39%;
     padding: 0 40px 0 clamp(36px, 4.5vw, 72px);
+    /* lets the title size itself from the width it actually has (cqi units) */
+    container-type: inline-size;
 }
 
 .hero-subtitle {
@@ -37,7 +28,12 @@ nav {
 }
 
 .hero-title {
-    font-size: clamp(32px, 6.8vw, 86px);
+    /* fallback for older browsers */
+    font-size: clamp(32px, 5vw, 86px);
+    /* "XR DEVELOPER" is ~15.1em wide with its letter-spacing, so cap the
+       size at 1/15.4th of the box: the line can never be cut off. (It used
+       to overflow on 1280–1650px laptops, e.g. 1366, 1440, 1536 wide.) */
+    font-size: min(86px, 100cqi / 15.4);
     /* letter-spacing scales with viewport so the nowrap line never overflows */
     letter-spacing: clamp(0.12em, 0.02em + 0.45vw, 0.38em);
 }
@@ -91,18 +87,25 @@ nav {
 .skills-link {
     display: inline-block;
     margin-top: 24px;
+    padding: 8px 0 4px;
     font-family: var(--font-silk);
     font-size: clamp(15px, 1.4vw, 18px);
     color: var(--copper);
     border-bottom: 2px dashed var(--copper);
-    padding-bottom: 4px;
     transition: color 0.15s, border-bottom-color 0.15s, transform 0.15s;
 }
 
-.skills-link:hover {
+@media (hover: hover) {
+    .skills-link:hover {
+        color: var(--cyan);
+        border-bottom-color: var(--cyan);
+        transform: translateX(4px);
+    }
+}
+
+.skills-link:active {
     color: var(--cyan);
     border-bottom-color: var(--cyan);
-    transform: translateX(4px);
 }
 
 .about-image-box {
@@ -178,7 +181,9 @@ footer {
     }
 
     .hero-title {
-        font-size: clamp(86px, 6.5vw, 128px);
+        font-size: clamp(86px, 5.2vw, 128px);
+        /* ~15.9em wide at this spacing — capped so it always fits */
+        font-size: min(128px, 100cqi / 16.2);
         letter-spacing: 0.38em;
     }
 
@@ -205,7 +210,8 @@ footer {
     }
 
     .hero-title {
-        font-size: clamp(128px, 6.5vw, 156px);
+        font-size: clamp(110px, 5.2vw, 156px);
+        font-size: min(156px, 100cqi / 16.2);
     }
 
     .hero-location {
@@ -239,10 +245,6 @@ footer {
 
 /* ═══ TABLET (≤1024px) — new breakpoint ═══ */
 @media (max-width: 1024px) {
-    .nav-links {
-        letter-spacing: 2px;
-    }
-
     .hero-subtitle {
         padding-left: 20%;
         top: -64px;
@@ -313,47 +315,62 @@ footer {
     }
 }
 
-/* ═══ SHORT / LANDSCAPE VIEWPORTS ═══ */
-/* Phones held sideways or very short laptop windows: keep the
-   hero text and character from colliding */
-@media (max-height: 620px) and (min-width: 640px) {
-    .hero-inner {
-        top: 26%;
-    }
-
-    .hero-subtitle {
-        top: -52px;
-        font-size: 20px;
-    }
-
-    .hero-character-wrap {
-        width: clamp(220px, 30vw, 360px);
-        max-height: 48vh;
-    }
-
-    .hero-character {
-        max-height: 48vh;
-    }
-}
-
 /* ═══ MOBILE (≤768px) ═══ */
 @media (max-width: 768px) {
 
-    /* ── ADDED FIX: Centering padding for mobile text ── */
+    /* The hero leaves absolute positioning and becomes a normal column:
+       text on top, character pinned to the bottom. Nothing can slide under
+       the nav or overlap the character, whatever the phone's height. */
+    #hero {
+        display: flex;
+        flex-direction: column;
+        padding-top: calc(var(--nav-h) + clamp(24px, 5svh, 48px));
+    }
+
     .hero-inner {
+        position: relative;
+        top: auto;
+        transform: none;
+        /* centres the text in the space above the character */
+        margin-block: auto;
         padding: 0 20px;
     }
 
     .hero-subtitle {
         padding-left: 0;
         text-align: center;
-        margin-left: auto;
-        margin-right: auto;
+        margin: 0 auto 16px;
+        font-size: clamp(18px, 5vw, 24px);
+    }
+
+    .hero-title {
+        line-height: 1.4;
+        letter-spacing: 0.1em;
+        /* sized so "XR DEVELOPER" always fits on one line (~13.2em wide) */
+        font-size: clamp(18px, calc((100vw - 40px) / 13.5), 40px);
+        font-size: min(40px, 100cqi / 13.4);
+    }
+
+    .hero-title span {
+        letter-spacing: 0.1em !important;
+        /* corrects optical off-centering caused by the trailing letter-spacing */
+        margin-right: -0.1em;
+    }
+
+    /* the desktop right-aligned location line goes back to centred on phones */
+    .hero-location {
+        margin-top: 4px;
+        text-align: center;
+        padding-right: 0;
     }
 
     .hero-character-wrap {
+        position: relative;
+        bottom: auto;
+        /* the art sits left-of-centre in its canvas, so nudge it right */
         left: 32px;
-        right: -32px;
+        right: auto;
+        flex-shrink: 0;
         margin-inline: auto;
         transform: none;
         width: clamp(300px, 86vw, 480px);
@@ -362,17 +379,6 @@ footer {
 
     .hero-character {
         max-height: 54vh;
-    }
-
-    .hero-title {
-        white-space: normal;
-        line-height: 1.4;
-    }
-
-    .hero-title span {
-        letter-spacing: 0.1em !important;
-        margin-right: -0.1em;
-        /* ADDED FIX: Corrects optical off-centering caused by letter spacing */
     }
 
     .skill-tags {
@@ -397,6 +403,8 @@ footer {
     }
 
     .contact-email {
+        /* small enough that the address fits on one line on phones */
+        font-size: clamp(20px, 7vw, 40px);
         word-break: break-all;
     }
 
@@ -413,20 +421,8 @@ footer {
 
 /* ═══ SMALL PHONES (≤400px) ═══ */
 @media (max-width: 400px) {
-    .nav-links {
-        font-size: 12px;
-        letter-spacing: 1px;
-    }
-
-    .hero-title {
-        font-size: clamp(18px, 6vw, 24px);
-    }
-
     .hero-character-wrap {
         width: 90vw;
-        left: 32px;
-        right: -32px;
-        margin-inline: auto;
     }
 
     section {
@@ -440,6 +436,82 @@ footer {
     .category-btn {
         min-width: 100%;
         letter-spacing: 4px;
+    }
+}
+
+/* ═══ SHORT LANDSCAPE (phones held sideways, short laptop windows) ═══ */
+/* Not enough height to stack text above the character, so the hero
+   goes side by side: text left, character right, both sized from the
+   real space under the nav. Comes after the phone rules on purpose —
+   a sideways phone matches both, and this layout should win. */
+@media (orientation: landscape) and (max-height: 620px) and (min-width: 560px) {
+    #hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: clamp(16px, 3vw, 40px);
+        padding: var(--nav-h) clamp(20px, 5vw, 64px) 0;
+    }
+
+    .hero-inner {
+        position: relative;
+        top: auto;
+        transform: none;
+        margin: 0;
+        padding: 0;
+        text-align: left;
+    }
+
+    .hero-subtitle {
+        position: static;
+        width: auto;
+        padding-left: 0;
+        margin: 0 0 12px;
+        overflow: visible;
+        white-space: normal;
+        text-align: left;
+        font-size: clamp(16px, 2.4vw, 24px);
+        opacity: 0;
+        animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .hero-title {
+        text-align: left;
+        line-height: 1.3;
+        letter-spacing: 0.08em;
+        margin-bottom: 12px;
+        font-size: clamp(18px, 3.4vw, 44px);
+        font-size: min(44px, 100cqi / 13.4);
+    }
+
+    .hero-title span {
+        letter-spacing: 0.12em !important;
+    }
+
+    .hero-location {
+        text-align: left;
+        padding-right: 0;
+        margin-top: 0;
+        font-size: clamp(14px, 1.6vw, 18px);
+    }
+
+    .hero-character-wrap {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        align-self: end;
+        transform: none;
+        margin: 0;
+        width: auto;
+        height: calc(100svh - var(--nav-h) - 8px);
+        max-height: none;
+    }
+
+    .hero-character {
+        width: auto;
+        height: 100%;
+        max-height: none;
     }
 }
 

@@ -6,8 +6,10 @@
 
 /* ═══ WORKS GALLERY ═══ */
 #gallery {
-    padding-top: 150px;
+    /* clear the fixed nav at every screen size (it's taller on some) */
+    padding-top: calc(var(--nav-h) + clamp(24px, 3vw, 32px));
     min-height: calc(100vh - 100px);
+    min-height: calc(100svh - 100px);
     text-align: center;
     padding-bottom: 100px;
 }
@@ -22,20 +24,21 @@
 
 .gallery-sub {
     font-family: var(--font-vt);
-    font-size: 32px;
+    font-size: clamp(22px, 2.6vw, 32px);
     color: var(--cyan);
     opacity: 0.6;
-    margin-bottom: 80px;
+    margin-bottom: clamp(40px, 6vw, 80px);
     letter-spacing: 2px;
 }
 
 .cards-container {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 40px;
+    /* min(300px, 100%): cards shrink instead of overflowing on 320px phones */
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: clamp(24px, 4vw, 40px);
     max-width: 1000px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 clamp(0px, 2vw, 20px);
 }
 
 .work-card {
@@ -51,10 +54,19 @@
     text-decoration: none;
 }
 
-.work-card:hover {
-    transform: translateY(-8px);
+/* lift on hover (mouse only — no sticky lift after a tap) */
+@media (hover: hover) {
+    .work-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--cyan);
+        box-shadow: 0 8px 0 0 rgba(0, 229, 200, 0.2);
+    }
+}
+
+/* press feedback on tap / click */
+a.work-card:active {
+    transform: translateY(-2px) scale(0.98);
     border-color: var(--cyan);
-    box-shadow: 0 8px 0 0 rgba(0, 229, 200, 0.2);
 }
 
 .work-card-img {
@@ -127,9 +139,10 @@
 
 /* ═══ PROJECT DETAIL PAGES ═══ */
 #project-details {
-    padding-top: 150px;
+    padding-top: calc(var(--nav-h) + clamp(24px, 3vw, 32px));
     padding-bottom: 100px;
     min-height: calc(100vh - 100px);
+    min-height: calc(100svh - 100px);
     max-width: 900px;
     margin: 0 auto;
 }
@@ -137,13 +150,13 @@
 /* Project title — large left-aligned heading */
 .project-title {
     text-align: left;
-    font-size: clamp(32px, 5vw, 56px);
+    font-size: clamp(26px, 5vw, 56px);
 }
 
 /* Project body text */
 .project-body {
-    margin-bottom: 60px;
-    font-size: 20px;
+    margin-bottom: clamp(40px, 6vw, 60px);
+    font-size: clamp(17px, 1.6vw, 20px);
 }
 
 /* Sub-headings like "Tools Used", "Trailer" */
@@ -156,7 +169,7 @@
 
 /* Skill tags in project details (left-aligned) */
 .project-tags {
-    margin-bottom: 80px;
+    margin-bottom: clamp(48px, 7vw, 80px);
     justify-content: flex-start;
 }
 
@@ -181,15 +194,27 @@
 /* ═══ GALLERY RESPONSIVE (≤1280px) ═══ */
 @media (max-width: 1280px) {
     #project-details {
-        padding-top: 120px !important;
-        padding-bottom: 60px !important;
-    }
-
-    #gallery {
-        padding-top: 120px;
+        padding-bottom: 60px;
     }
 
     .gallery-sub {
         margin-bottom: 48px;
+    }
+}
+
+/* ═══ GALLERY PHONES (≤768px) ═══ */
+@media (max-width: 768px) {
+    .work-card {
+        padding: 16px;
+    }
+
+    .work-card-img {
+        height: auto;
+        aspect-ratio: 16 / 9;
+        margin-bottom: 18px;
+    }
+
+    .work-card-title {
+        font-size: 20px;
     }
 }
