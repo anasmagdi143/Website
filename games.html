@@ -42,25 +42,54 @@
   </nav>
 
   <section id="gallery">
-    <h2 class="gallery-heading reveal">Games</h2>
+    <h1 class="gallery-heading reveal">Games</h1>
     <p class="gallery-sub reveal">— Mostly for fun and a bit of learning —</p>
 
-    <div class="cards-container reveal">
-      <a href="tides.html" class="work-card">
-        <div class="work-card-img work-card-img--filled">
-          <img src="tide.webp" width="794" height="430" alt="Where Tides Sleep" />
-        </div>
-        <h3 class="work-card-title">Where Tides Sleep</h3>
-        <p class="work-card-desc">Built for GJ+ 2025.</p>
-      </a>
-      <a href="faceless.html" class="work-card">
-        <div class="work-card-img work-card-img--filled">
-          <img src="faceless.webp" width="347" height="192" alt="Faceless" />
-        </div>
-        <h3 class="work-card-title">Faceless</h3>
-        <p class="work-card-desc">Built for GGJ 2026.</p>
-      </a>
-    </div>
+    <section class="project-group reveal" aria-labelledby="group-game jams">
+      <div class="group-head">
+        <h2 class="group-title" id="group-game jams">GAME JAMS</h2>
+        <p class="group-desc">48-hour team games. On both, I programmed the core mechanics.</p>
+        <span class="group-count">2 PROJECTS</span>
+      </div>
+      <div class="project-list">
+        <a href="tides.html" class="work-card accent-cyan">
+          <div class="work-card-img">
+            <img src="tide.webp" width="794" height="430" alt="" fetchpriority="high" />
+            <span class="work-card-badge">3D</span>
+          </div>
+          <div class="work-card-body">
+            <p class="work-card-meta">GAME JAM+ 25/26 · 48 HRS</p>
+            <h3 class="work-card-title">Where Tides Sleep</h3>
+            <p class="work-card-role">Main mechanics programmer</p>
+            <p class="work-card-desc">Ishmael joins Captain Ahab and his crew on a voyage into the unknown. I built the fishing and crafting mini-games.</p>
+            <ul class="work-card-tags" aria-label="Tools">
+              <li>UNITY</li>
+              <li>C#</li>
+              <li>BLENDER</li>
+            </ul>
+            <span class="work-card-cta" aria-hidden="true">OPEN PROJECT &gt;</span>
+          </div>
+        </a>
+
+        <a href="faceless.html" class="work-card accent-red">
+          <div class="work-card-img">
+            <img src="faceless.webp" width="347" height="192" alt="" loading="lazy" decoding="async" />
+            <span class="work-card-badge">2D</span>
+          </div>
+          <div class="work-card-body">
+            <p class="work-card-meta">GLOBAL GAME JAM 2026</p>
+            <h3 class="work-card-title">Faceless</h3>
+            <p class="work-card-role">Core mechanics programmer</p>
+            <p class="work-card-desc">A hand-painted 2D platformer where you swap emotion masks to survive, at the cost of your sanity. I built the mask switching and the sanity system.</p>
+            <ul class="work-card-tags" aria-label="Tools">
+              <li>UNITY</li>
+              <li>C#</li>
+            </ul>
+            <span class="work-card-cta" aria-hidden="true">OPEN PROJECT &gt;</span>
+          </div>
+        </a>
+      </div>
+    </section>
   </section>
 
   <footer>
