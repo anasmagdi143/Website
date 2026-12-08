@@ -146,6 +146,7 @@
   /* ── Home page: Featured project tabs ──────────── *
      ASTRA-LENS / WHERE TIDES SLEEP switch the featured panel. Follows
      the ARIA tabs pattern: arrow keys, Home and End move between tabs.
+     The small arrow button next to them shows the next project.
      A trailer playing in a panel that gets hidden is stopped by
      putting its thumbnail back. */
   const tabs = Array.from(document.querySelectorAll('.feat-tab[role="tab"]'));
@@ -181,6 +182,14 @@
       selectTab(next, true);
     });
   });
+
+  const featNext = document.querySelector('.feat-next');
+  if (featNext && tabs.length) {
+    featNext.addEventListener('click', () => {
+      const current = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+      selectTab(tabs[(current + 1) % tabs.length]);
+    });
+  }
 
   /* ── Pixel particle background ──────────────────── */
   const canvas = document.getElementById('particle-canvas');
