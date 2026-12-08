@@ -95,6 +95,16 @@ img {
     margin: 0;
 }
 
+/* ═══ PROJECT ACCENTS ═══
+   Every project has its own colour from the palette. Put one of these
+   classes on a card, panel or project page and everything inside it
+   (badges, frames, buttons) picks it up. Used by the home page's
+   Featured section and the Games / XR / project pages. */
+.accent-cyan   { --accent: var(--cyan);   --accent-rgb: 0, 229, 200; }
+.accent-purple { --accent: var(--purple); --accent-rgb: 162, 89, 255; }
+.accent-red    { --accent: var(--red);    --accent-rgb: 255, 71, 87; }
+.accent-copper { --accent: var(--copper); --accent-rgb: 200, 169, 122; }
+
 /* ═══ NAV ═══ */
 nav {
     position: fixed;

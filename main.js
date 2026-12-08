@@ -119,6 +119,7 @@
     iframe.title = facade.dataset.title || 'Video';
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
     iframe.allowFullscreen = true;
+    iframe.thumbFacade = facade; // lets the Featured tabs put the thumbnail back
     facade.replaceWith(iframe);
     iframe.focus({ preventScroll: true });
   }
@@ -139,6 +140,45 @@
       e.preventDefault();
       target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
       playTrailer(facade);
+    });
+  });
+
+  /* ── Home page: Featured project tabs ──────────── *
+     ASTRA-LENS / WHERE TIDES SLEEP switch the featured panel. Follows
+     the ARIA tabs pattern: arrow keys, Home and End move between tabs.
+     A trailer playing in a panel that gets hidden is stopped by
+     putting its thumbnail back. */
+  const tabs = Array.from(document.querySelectorAll('.feat-tab[role="tab"]'));
+
+  function selectTab(tab, focus) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (!panel) return;
+      panel.hidden = !on;
+      if (!on) {
+        panel.querySelectorAll('iframe').forEach((f) => {
+          if (f.thumbFacade) f.replaceWith(f.thumbFacade);
+          else f.remove();
+        });
+      }
+    });
+    if (focus) tab.focus();
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (!next) return;
+      e.preventDefault();
+      selectTab(next, true);
     });
   });
 

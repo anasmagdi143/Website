@@ -2,16 +2,8 @@
    GALLERY & PROJECT-PAGE STYLES
    Used by: games.html, xrWorks.html and every project page
    (tides, faceless, astra, ballLauncher, ar-vps-app).
+   Project accent colours (.accent-*) live in styles.css.
    ═══════════════════════════════════════════════════ */
-
-/* ═══ PROJECT ACCENTS ═══
-   Every project has its own colour from the site palette. Put one of
-   these classes on a card or a project page and everything inside
-   (badges, frames, buttons, section numbers) picks it up. */
-.accent-cyan   { --accent: var(--cyan);   --accent-rgb: 0, 229, 200; }
-.accent-purple { --accent: var(--purple); --accent-rgb: 162, 89, 255; }
-.accent-red    { --accent: var(--red);    --accent-rgb: 255, 71, 87; }
-.accent-copper { --accent: var(--copper); --accent-rgb: 200, 169, 122; }
 
 /* ═══ GAMES / XR LISTING PAGES ═══ */
 #gallery {

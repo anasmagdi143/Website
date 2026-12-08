@@ -122,6 +122,81 @@ section {
     font-size: clamp(20px, 2vw, 26px);
 }
 
+/* Short bio on the left gets more room; the photo is a supporting image */
+#about {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+
+.about-image-box {
+    justify-self: center;
+    width: 100%;
+    max-width: 440px;
+}
+
+/* CV: full-width button under the photo, download link centred below */
+.cv-download {
+    display: block;
+    width: fit-content;
+    margin: 14px auto 0;
+    padding: 6px 0 2px;
+    font-family: var(--font-silk);
+    font-size: clamp(14px, 1.2vw, 16px);
+    letter-spacing: 2px;
+    color: var(--cyan);
+    border-bottom: 2px dashed var(--cyan);
+    transition: color 0.15s, border-bottom-color 0.15s;
+}
+
+.cv-download:active {
+    color: var(--copper);
+    border-bottom-color: var(--copper);
+}
+
+/* Toolkit: tools grouped in labelled rows */
+.toolkit {
+    display: grid;
+    gap: 12px;
+}
+
+.toolkit-row {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--dim);
+}
+
+.toolkit-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.toolkit dt {
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 2px;
+    color: var(--copper);
+}
+
+.toolkit dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.toolkit .tag {
+    padding: 8px 16px;
+}
+
+@media (hover: hover) {
+    .cv-download:hover {
+        color: var(--copper);
+        border-bottom-color: var(--copper);
+    }
+}
+
 /* ═══ WORKS (index overrides) ═══ */
 .section-sub {
     font-size: clamp(22px, 2.6vw, 32px);
@@ -164,6 +239,322 @@ section {
 /* ═══ FOOTER (index override) ═══ */
 footer {
     padding: 32px 20px;
+}
+
+/* ═══ FEATURED PROJECTS ═══
+   One panel showing a main project; the tabs switch between them
+   (main.js). Pressing the key art plays the trailer in place. */
+#featured {
+    text-align: center;
+}
+
+.feat {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(14px, 2vw, 24px);
+    text-align: left;
+    background: rgba(13, 13, 13, 0.85);
+    border: 2px solid var(--dim);
+}
+
+/* pixel corner brackets */
+.feat::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    pointer-events: none;
+    background:
+        linear-gradient(var(--copper), var(--copper)) top left / 16px 2px no-repeat,
+        linear-gradient(var(--copper), var(--copper)) top left / 2px 16px no-repeat,
+        linear-gradient(var(--copper), var(--copper)) bottom right / 16px 2px no-repeat,
+        linear-gradient(var(--copper), var(--copper)) bottom right / 2px 16px no-repeat;
+}
+
+.feat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: clamp(14px, 2vw, 22px);
+}
+
+.feat-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 2px;
+    color: var(--cyan);
+}
+
+.feat-blink {
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    animation: featBlink 1.2s steps(1) infinite;
+}
+
+@keyframes featBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.feat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.feat-tab {
+    padding: 8px 12px;
+    font-family: var(--font-silk);
+    font-size: 13px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    color: var(--white);
+    background: transparent;
+    border: 1px solid var(--dim);
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.feat-tab[aria-selected="true"] {
+    color: var(--bg);
+    background: var(--copper);
+    border-color: var(--copper);
+}
+
+/* art on the left, details on the right */
+.feat-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 36px);
+    align-items: center;
+    animation: featIn 0.35s ease;
+}
+
+.feat-panel[hidden] {
+    display: none;
+}
+
+@keyframes featIn {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+}
+
+.feat-art {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000;
+    border: 2px solid var(--accent);
+    box-shadow: 8px 8px 0 0 rgba(var(--accent-rgb), 0.18);
+}
+
+/* the key art doubles as the trailer button: pressing it swaps in the
+   YouTube player right here. Without JS it links to YouTube. */
+.feat-facade {
+    position: absolute;
+    inset: 0;
+    display: block;
+}
+
+.feat-facade img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.feat-art iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.feat-play {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 2px;
+    color: var(--bg);
+    background: var(--accent);
+    box-shadow: 3px 3px 0 0 var(--bg);
+    transition: transform 0.15s;
+}
+
+/* stepped pixel "play" triangle */
+.feat-play-icon {
+    width: 8px;
+    height: 10px;
+    flex: none;
+    background: currentColor;
+    clip-path: polygon(0 0, 34% 0, 34% 20%, 67% 20%, 67% 40%, 100% 40%,
+            100% 60%, 67% 60%, 67% 80%, 34% 80%, 34% 100%, 0 100%);
+}
+
+.feat-facade:active .feat-play {
+    transform: scale(0.95);
+}
+
+/* format badge: 3D, MIXED REALITY... */
+.feat-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    padding: 7px 9px;
+    font-family: var(--font-pixel);
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 1px;
+    color: var(--accent);
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    pointer-events: none;
+}
+
+.feat-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.feat-meta {
+    font-family: var(--font-vt);
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: 2px;
+    color: var(--accent);
+}
+
+.feat-title {
+    font-family: var(--font-pixel);
+    font-size: clamp(20px, 2.4vw, 30px);
+    font-weight: normal;
+    line-height: 1.4;
+    color: var(--copper);
+}
+
+.feat-pitch {
+    font-family: var(--font-body);
+    font-weight: bold;
+    font-size: clamp(15px, 1.3vw, 17px);
+    line-height: 1.7;
+    opacity: 0.88;
+}
+
+.feat-role {
+    font-family: var(--font-body);
+    font-weight: bold;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.feat-role::before {
+    content: '> ';
+    color: var(--accent);
+}
+
+.feat-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+}
+
+.feat-tags li {
+    padding: 3px 10px;
+    font-family: var(--font-silk);
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    color: var(--white);
+    opacity: 0.85;
+    border: 1px solid var(--dim);
+}
+
+.feat-btn {
+    margin-top: 6px;
+    padding: 14px 18px;
+    font-family: var(--font-pixel);
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 2px;
+    color: var(--bg);
+    background: var(--accent);
+    border: 2px solid var(--accent);
+    box-shadow: 4px 4px 0 0 rgba(var(--accent-rgb), 0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.feat-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.35);
+}
+
+@media (hover: hover) {
+    .feat-tab[aria-selected="false"]:hover {
+        color: var(--copper);
+        border-color: var(--copper);
+    }
+
+    .feat-facade:hover img {
+        transform: scale(1.04);
+    }
+
+    .feat-facade:hover .feat-play {
+        transform: translate(-2px, -2px);
+    }
+
+    .feat-btn:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 0 rgba(var(--accent-rgb), 0.35);
+    }
+}
+
+@media (pointer: coarse) {
+    .feat-tab {
+        padding: 11px 14px;
+    }
+}
+
+/* stack the art above the details on tablets and phones */
+@media (max-width: 860px) {
+    .feat-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .feat-btn {
+        align-self: stretch;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .feat-play {
+        left: 8px;
+        bottom: 8px;
+    }
 }
 
 /* ═══ BIG SCREEN OPTIMIZATION (2000px+) ═══ */
@@ -317,6 +708,16 @@ footer {
 
 /* ═══ MOBILE (≤768px) ═══ */
 @media (max-width: 768px) {
+
+    .toolkit-row {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 10px;
+    }
+
+    .toolkit dd {
+        justify-content: center;
+    }
 
     /* The hero leaves absolute positioning and becomes a normal column:
        text on top, character pinned to the bottom. Nothing can slide under
