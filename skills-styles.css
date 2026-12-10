@@ -46,6 +46,10 @@
     border: 2px solid var(--dim);
     position: relative;
     transition: border-color 0.1s, box-shadow 0.1s, transform 0.1s;
+    /* column, so the status bar sits at the bottom even when a window
+       is shorter than the one beside it */
+    display: flex;
+    flex-direction: column;
 }
 
 /* ── Title Bar ── */
@@ -105,6 +109,7 @@
 
 /* ── Window Body ── */
 .window-body {
+    flex: 1 1 auto;
     padding: 28px 24px;
 }
 
@@ -159,6 +164,13 @@
     opacity: 0.8;
     letter-spacing: 1px;
     line-height: 1.3;
+}
+
+/* key words picked out in the proof lines. VT323 has no bold, so the
+   highlight is colour only: cyan against the copper text */
+.skill-proof .kw {
+    font-weight: normal;
+    color: var(--cyan);
 }
 
 /* ── Full-width window variant (spans 2 cols) ── */
